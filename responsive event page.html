@@ -340,7 +340,10 @@
         <a href="TARUGUARDIANS FIRST PAGE.html#team">Team</a>
       </div>
     </div>
-    <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="navbar-blog-btn">Our Blog</a>
+    <a href="auth.html" class="navbar-blog-btn auth-login-btn">Login</a>
+    <div class="auth-user-menu" style="display:none;">
+      <a href="dashboard.html" class="navbar-blog-btn">Dashboard</a>
+    </div>
     <div class="hamburger">≡</div>
   </div>
   <!-- Mobile Menu -->
@@ -351,9 +354,11 @@
     <a href="TARUGUARDIANS FIRST PAGE.html#roadmaps">Roadmap</a>
     <a href="TARUGUARDIANS FIRST PAGE.html#projects">Placement Guide</a>
     <a href="TARUGUARDIANS FIRST PAGE.html#team">Team</a>
-    <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="navbar-blog-btn">Our Blog</a>
+    <a href="auth.html" class="auth-login-btn">Login</a>
+    <a href="dashboard.html" class="auth-user-menu" style="display:none;">Dashboard</a>
   </div>
 </header>
+<script src="frontend-auth.js"></script>
 <!-- Spacer for sticky navbar -->
 <div class="h-20"></div>
 <div class="max-w-7xl mx-auto px-4">
@@ -676,7 +681,7 @@
   document.addEventListener('DOMContentLoaded', function() {
     const hamburger = document.querySelector('.hamburger');
     const mobileMenu = document.querySelector('.mobile-menu');
-    const navLinks = document.querySelectorAll('.navbar-links a, .mobile-menu a, .navbar-blog-btn');
+    const navLinks = document.querySelectorAll('.navbar-links a, .mobile-menu a');
 
     hamburger.addEventListener('click', function() {
       mobileMenu.classList.toggle('active');
@@ -685,12 +690,9 @@
 
     navLinks.forEach(link => {
       link.addEventListener('click', function(e) {
-        e.preventDefault();
         const href = this.getAttribute('href');
-        if (this.classList.contains('navbar-blog-btn')) {
-          window.open('https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about', '_blank');
-          return;
-        }
+        if (!href || !href.startsWith('#')) return;
+        e.preventDefault();
         window.location.href = href;
         mobileMenu.classList.remove('active');
         hamburger.textContent = '≡';

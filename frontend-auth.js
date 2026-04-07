@@ -140,16 +140,49 @@ const TaruAuth = (function () {
         return true;
     }
 
+    function requireUser() {
+        if (!requireAuth()) return false;
+        var user = getUser();
+        if (!user) {
+            window.location.href = 'auth.html';
+            return false;
+        }
+        if (user.role === 'admin') {
+            window.location.href = 'admin.html';
+            return false;
+        }
+        return true;
+    }
+
     function updateNavbar() {
         var loginBtns = document.querySelectorAll('.auth-login-btn');
         var userMenus = document.querySelectorAll('.auth-user-menu');
         var userNames = document.querySelectorAll('.auth-user-name');
         var userAvatars = document.querySelectorAll('.auth-user-avatar');
 
+        console.log('updateNavbar called, isLoggedIn:', isLoggedIn());
+
         if (isLoggedIn()) {
             var user = getUser();
-            loginBtns.forEach(function(btn) { btn.style.display = 'none'; });
-            userMenus.forEach(function(menu) { menu.style.display = 'flex'; });
+            loginBtns.forEach(function(btn) { 
+                btn.style.display = 'none'; 
+            });
+            userMenus.forEach(function(menu) { 
+                if (menu.classList.contains('mobile-menu')) {
+                    menu.style.display = 'block';
+                    var links = menu.querySelectorAll('.auth-login-btn, .auth-user-menu');
+                    links.forEach(function(link) {
+                        if (link.classList.contains('auth-login-btn')) {
+                            link.style.display = 'none';
+                        }
+                        if (link.classList.contains('auth-user-menu')) {
+                            link.style.display = 'block';
+                        }
+                    });
+                } else {
+                    menu.style.display = 'flex';
+                }
+            });
             userNames.forEach(function(el) { el.textContent = user ? user.name : 'User'; });
             userAvatars.forEach(function(el) {
                 if (user && user.profilePicture) {
@@ -157,8 +190,25 @@ const TaruAuth = (function () {
                 }
             });
         } else {
-            loginBtns.forEach(function(btn) { btn.style.display = 'inline-flex'; });
-            userMenus.forEach(function(menu) { menu.style.display = 'none'; });
+            loginBtns.forEach(function(btn) { 
+                btn.style.display = 'inline-flex'; 
+            });
+            userMenus.forEach(function(menu) { 
+                if (menu.classList.contains('mobile-menu')) {
+                    menu.style.display = 'block';
+                    var links = menu.querySelectorAll('.auth-login-btn, .auth-user-menu');
+                    links.forEach(function(link) {
+                        if (link.classList.contains('auth-login-btn')) {
+                            link.style.display = 'block';
+                        }
+                        if (link.classList.contains('auth-user-menu')) {
+                            link.style.display = 'none';
+                        }
+                    });
+                } else {
+                    menu.style.display = 'none';
+                }
+            });
         }
     }
 

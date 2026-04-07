@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
+const Recruitment = require('../models/Recruitment');
 const { protect, adminOnly } = require('../middleware/auth');
 
 // All admin routes require authentication + admin role
@@ -15,13 +16,14 @@ router.get('/stats', async (req, res) => {
         const googleUsers = await User.countDocuments({ authProvider: 'google' });
         const localUsers = await User.countDocuments({ authProvider: 'local' });
 
-        const allUsers = await User.find();
-        let totalSubmissions = 0;
-        let totalCertificates = 0;
-        allUsers.forEach(u => {
-            totalSubmissions += u.formSubmissions ? u.formSubmissions.length : 0;
-            totalCertificates += u.certificates ? u.certificates.length : 0;
-        });
+        const totalRecruitment = await Recruitment.countDocuments();
+        const recruitmentStats = await Recruitment.aggregate([
+            { $group: { _id: '$status', count: { $sum: 1 } } }
+        ]);
+        const recByStatus = recruitmentStats.reduce((acc, curr) => {
+            acc[curr._id] = curr.count;
+            return acc;
+        }, {});
 
         const recentUsers = await User.find()
             .sort({ createdAt: -1 })
@@ -36,8 +38,10 @@ router.get('/stats', async (req, res) => {
                 inactiveUsers: totalUsers - activeUsers,
                 googleUsers,
                 localUsers,
-                totalSubmissions,
-                totalCertificates,
+                totalRecruitment,
+                recruitmentPending: recByStatus.pending || 0,
+                recruitmentReviewed: recByStatus.reviewed || 0,
+                recruitmentApproved: recByStatus.approved || 0,
                 recentUsers
             }
         });

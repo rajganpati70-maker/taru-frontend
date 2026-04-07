@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test - TaruGuardians</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #1a1a2e; color: #fff; }
+        .test { margin: 10px 0; padding: 15px; border-radius: 8px; }
+        .success { background: #0f5132; }
+        .error { background: #842029; }
+        .info { background: #0c4a6e; }
+    </style>
+</head>
+<body>
+    <h1>TaruGuardians API Test</h1>
+    
+    <div id="results"></div>
+    
+    <script>
+        const results = document.getElementById('results');
+        
+        function addResult(type, message) {
+            const div = document.createElement('div');
+            div.className = 'test ' + type;
+            div.textContent = message;
+            results.appendChild(div);
+        }
+        
+        async function runTests() {
+            const origin = window.location.origin;
+            addResult('info', 'Testing from origin: ' + origin);
+            addResult('info', 'API Base: ' + origin + '/api');
+            
+            // Test 1: Health endpoint
+            try {
+                const health = await fetch(origin + '/api/health');
+                const healthData = await health.json();
+                addResult('success', 'Health: ' + JSON.stringify(healthData));
+            } catch (e) {
+                addResult('error', 'Health failed: ' + e.message);
+            }
+            
+            // Test 2: Config endpoint
+            try {
+                const config = await fetch(origin + '/api/config');
+                const configData = await config.json();
+                addResult('success', 'Config: ' + JSON.stringify(configData));
+            } catch (e) {
+                addResult('error', 'Config failed: ' + e.message);
+            }
+            
+            // Test 3: Login (will fail, but shows if endpoint exists)
+            try {
+                const login = await fetch(origin + '/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: 'test@test.com', password: 'test' })
+                });
+                const loginData = await login.json();
+                addResult('success', 'Login endpoint exists: ' + loginData.message);
+            } catch (e) {
+                addResult('error', 'Login failed: ' + e.message);
+            }
+        }
+        
+        runTests();
+    </script>
+    
+    <br><br>
+    <a href="auth.html" style="color: #00d4ff;">← Back to Login</a>
+</body>
+</html>

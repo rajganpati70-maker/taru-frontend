@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join TaruGuardians - Recruitment Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #00f0ff;
+            --secondary: #7b2ff7;
+            --accent: #ff2d75;
+            --gold: #ffd700;
+            --bg-dark: #0a0a1a;
+            --bg-card: rgba(20, 20, 50, 0.9);
+            --glass-border: rgba(255,255,255,0.1);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            min-height: 100vh;
+            color: #fff;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0a0a1a 100%);
+        }
+        .header {
+            background: rgba(0,0,0,0.8);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        .back-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .form-card {
+            background: linear-gradient(135deg, rgba(20,20,60,0.95), rgba(10,10,40,0.95));
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .form-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+        .form-title span { color: var(--primary); }
+        .form-subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+        .progress-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 33%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        .step { display: none; }
+        .step.active { display: block; }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0,240,255,0.2);
+        }
+        .form-select option { color: #000; background: #fff; }
+        .form-textarea { resize: vertical; min-height: 100px; }
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #00b4d8);
+            color: #000;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,240,255,0.4);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .btn-group .btn { flex: 1; }
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .role-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .role-card:hover, .role-card.selected {
+            background: rgba(0,240,255,0.1);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .role-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .role-card span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .role-card:nth-child(1) i { color: #00f0ff; }
+        .role-card:nth-child(2) i { color: #7b2ff7; }
+        .role-card:nth-child(3) i { color: #ff2d75; }
+        .role-card:nth-child(4) i { color: #ffd700; }
+        .role-card:nth-child(5) i { color: #00ff88; }
+        .role-card:nth-child(6) i { color: #ffaa00; }
+        .role-specific {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .role-specific h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        .success-message {
+            text-align: center;
+            padding: 40px;
+        }
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+        .success-title {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        .whatsapp-box {
+            background: rgba(37,211,102,0.15);
+            border: 1px solid rgba(37,211,102,0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        .whatsapp-box h4 { color: #25D366; margin-bottom: 10px; }
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .info-box {
+            background: rgba(123,47,247,0.1);
+            border: 1px solid rgba(123,47,247,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .info-box h4 { color: var(--secondary); margin-bottom: 10px; }
+        .info-box p { font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo"><i class="fas fa-leaf"></i> TaruGuardians</div>
+        <a href="TARUGUARDIANS FIRST PAGE.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </header>
+
+    <div class="container">
+        <div class="form-card">
+            <h1 class="form-title">Join <span>TaruGuardians</span></h1>
+            <p class="form-subtitle">The only club at HIT that conducts both technical and non-technical events</p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- Step 1: Basic Info -->
+            <div class="step active" id="step1">
+                <div class="info-box">
+                    <h4><i class="fas fa-info-circle"></i> Welcome to TaruGuardians</h4>
+                    <p>TaruGuardians focuses on overall development of students by enhancing skills such as leadership, management, communication, and creativity. Join us to learn, grow, and lead!</p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Full Name *</label>
+                    <input type="text" id="recName" class="form-input" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" id="recEmail" class="form-input" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number *</label>
+                    <input type="tel" id="recPhone" class="form-input" placeholder="Enter phone number">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">WhatsApp Number *</label>
+                    <input type="tel" id="recWhatsapp" class="form-input" placeholder="Enter WhatsApp number">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Class Roll Number *</label>
+                    <input type="text" id="recRoll" class="form-input" placeholder="e.g., 25/IT/001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Department *</label>
+                    <select id="recDepartment" class="form-select">
+                        <option value="">Select Department</option>
+                        <option value="CSE">Computer Science & Engineering</option>
+                        <option value="IT">Information Technology</option>
+                        <option value="ECE">Electronics & Communication</option>
+                        <option value="EE">Electrical Engineering</option>
+                        <option value="ME">Mechanical Engineering</option>
+                        <option value="CE">Civil Engineering</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Year *</label>
+                    <select id="recYear" class="form-select">
+                        <option value="">Select Year</option>
+                        <option value="1st">1st Year</option>
+                        <option value="2nd">2nd Year</option>
+                        <option value="3rd">3rd Year</option>
+                        <option value="4th">4th Year</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="nextStep(2)">Next Step <i class="fas fa-arrow-right"></i></button>
+            </div>
+
+            <!-- Step 2: Role Selection -->
+            <div class="step" id="step2">
+                <h3 style="text-align:center; margin-bottom:20px;">Choose Your <span style="color:var(--accent)">Position</span></h3>
+                <div class="roles-grid">
+                    <div class="role-card" onclick="selectRole('Public Relation', this)">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Public Relation</span>
+                    </div>
+                    <div class="role-card" onclick="selectRole('Web/App Developer', this)">
+                        <i class="fas fa-code"></i>
+                        <span>Web/App Developer</span>
+                    </div>
+                    <div class="role-card" onclick="selectRole('Photographer/Videographer', this)">
+                        <i class="fas fa-camera"></i>
+                        <span>Photographer</span>
+                    </div>
+                    <div class="role-card" onclick="selectRole('Video Editor', this)">
+                        <i class="fas fa-video"></i>
+                        <span>Video Editor</span>
+                    </div>
+                    <div class="role-card" onclick="selectRole('Graphics Designer', this)">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Graphics Designer</span>
+                    </div>
+                    <div class="role-card" onclick="selectRole('Content Writer', this)">
+                        <i class="fas fa-pen"></i>
+                        <span>Content Writer</span>
+                    </div>
+                </div>
+                <input type="hidden" id="selectedRole" value="">
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="nextStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn btn-primary" onclick="nextStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3: Role-specific & Why Join -->
+            <div class="step" id="step3">
+                <div id="roleSpecificFields"></div>
+                <div class="form-group">
+                    <label class="form-label">Why do you want to join TaruGuardians? *</label>
+                    <textarea id="recWhyJoin" class="form-textarea" placeholder="Share your motivation and reasons for joining..."></textarea>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="nextStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn btn-primary" onclick="submitRecruitment()" id="submitBtn">Submit Application <i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+
+            <!-- Success -->
+            <div class="step" id="stepSuccess">
+                <div class="success-message">
+                    <div class="success-icon">🎉</div>
+                    <h2 class="success-title">Application Submitted!</h2>
+                    <p style="color:rgba(255,255,255,0.8); margin-bottom:20px;">Thank you for applying to TaruGuardians. We'll review your application and get back to you soon!</p>
+                    <div class="whatsapp-box">
+                        <h4><i class="fab fa-whatsapp"></i> Join Our WhatsApp Community</h4>
+                        <p style="margin-bottom:15px; font-size:0.9rem;">Stay updated with latest events and announcements!</p>
+                        <a href="https://chat.whatsapp.com/IKUt4M5NcHVKYyoTezoJYi" target="_blank" class="whatsapp-link">
+                            <i class="fab fa-whatsapp"></i> Join WhatsApp Group
+                        </a>
+                    </div>
+                    <a href="TARUGUARDIANS FIRST PAGE.html" class="btn btn-primary" style="display:inline-flex; width:auto; padding:12px 30px;">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        
+        function nextStep(step) {
+            if (step === 2 && !validateStep1()) return;
+            if (step === 3 && !validateStep2()) return;
+            
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            
+            const progress = step === 4 ? 100 : (step - 1) * 33;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            if (step === 3) renderRoleFields();
+        }
+        
+        function validateStep1() {
+            const required = ['recName', 'recEmail', 'recPhone', 'recWhatsapp', 'recRoll', 'recDepartment', 'recYear'];
+            for (let id of required) {
+                if (!document.getElementById(id).value) {
+                    alert('Please fill in all required fields');
+                    return false;
+                }
+            }
+            return true;
+        }
+        
+        function validateStep2() {
+            if (!document.getElementById('selectedRole').value) {
+                alert('Please select a position');
+                return false;
+            }
+            return true;
+        }
+        
+        function selectRole(role, element) {
+            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('selectedRole').value = role;
+        }
+        
+        function renderRoleFields() {
+            const role = document.getElementById('selectedRole').value;
+            const container = document.getElementById('roleSpecificFields');
+            let html = '<div class="role-specific"><h4><i class="fas fa-user-tag"></i> ' + role + ' Details</h4>';
+            
+            if (role === 'Web/App Developer') {
+                html += `
+                    <div class="form-group">
+                        <label class="form-label">Programming Languages Known *</label>
+                        <input type="text" id="recLanguages" class="form-input" placeholder="e.g., Python, JavaScript, Java, C++">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Projects (GitHub/Live Links)</label>
+                        <textarea id="recProjects" class="form-textarea" placeholder="Share your project links..."></textarea>
+                    </div>
+                `;
+            } else if (role === 'Photographer/Videographer') {
+                html += `
+                    <div class="form-group">
+                        <label class="form-label">Camera/Equipment *</label>
+                        <input type="text" id="recCamera" class="form-input" placeholder="DSLR, Mirrorless, Smartphone model">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Portfolio/Work Samples (Links)</label>
+                        <input type="text" id="recPortfolio" class="form-input" placeholder="Google Drive, Behance, Dropbox links">
+                    </div>
+                `;
+            } else if (role === 'Video Editor') {
+                html += `
+                    <div class="form-group">
+                        <label class="form-label">Video Editing Software *</label>
+                        <input type="text" id="recSoftware" class="form-input" placeholder="e.g., Premiere Pro, DaVinci Resolve, Final Cut">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Video Samples (YouTube/Vimeo Links)</label>
+                        <input type="text" id="recVideoSamples" class="form-input" placeholder="Your edited video links">
+                    </div>
+                `;
+            } else if (role === 'Graphics Designer') {
+                html += `
+                    <div class="form-group">
+                        <label class="form-label">Design Tools Known *</label>
+                        <input type="text" id="recDesignTools" class="form-input" placeholder="e.g., Photoshop, Illustrator, Figma, Canva">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Design Portfolio (Links)</label>
+                        <input type="text" id="recDesignPortfolio" class="form-input" placeholder="Behance, Dribbble, Instagram links">
+                    </div>
+                `;
+            } else if (role === 'Content Writer') {
+                html += `
+                    <div class="form-group">
+                        <label class="form-label">Writing Samples/Blogs (Links)</label>
+                        <input type="text" id="recWritingSamples" class="form-input" placeholder="Medium, Blog, Article links">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Topics You Can Write About</label>
+                        <input type="text" id="recTopics" class="form-input" placeholder="e.g., Tech, Lifestyle, Education, Environment">
+                    </div>
+                `;
+            } else if (role === 'Public Relation') {
+                html += `
+                    <div class="form-group">
+                        <label class="form-label">Social Media Handles</label>
+                        <input type="text" id="recSocialHandles" class="form-input" placeholder="Instagram, LinkedIn, Twitter handles">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Any PR Experience?</label>
+                        <textarea id="recPRExperience" class="form-textarea" placeholder="Describe your PR experience..."></textarea>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+        
+        async function submitRecruitment() {
+            const whyJoin = document.getElementById('recWhyJoin').value.trim();
+            if (!whyJoin) {
+                alert('Please tell us why you want to join TaruGuardians');
+                return;
+            }
+            
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            
+            const role = document.getElementById('selectedRole').value;
+            const roleData = {};
+            
+            if (role === 'Web/App Developer') {
+                roleData.languages = document.getElementById('recLanguages').value;
+                roleData.projects = document.getElementById('recProjects').value;
+            } else if (role === 'Photographer/Videographer') {
+                roleData.camera = document.getElementById('recCamera').value;
+                roleData.portfolio = document.getElementById('recPortfolio').value;
+            } else if (role === 'Video Editor') {
+                roleData.software = document.getElementById('recSoftware').value;
+                roleData.videoSamples = document.getElementById('recVideoSamples').value;
+            } else if (role === 'Graphics Designer') {
+                roleData.tools = document.getElementById('recDesignTools').value;
+                roleData.portfolio = document.getElementById('recDesignPortfolio').value;
+            } else if (role === 'Content Writer') {
+                roleData.samples = document.getElementById('recWritingSamples').value;
+                roleData.topics = document.getElementById('recTopics').value;
+            } else if (role === 'Public Relation') {
+                roleData.socialHandles = document.getElementById('recSocialHandles').value;
+                roleData.experience = document.getElementById('recPRExperience').value;
+            }
+            
+            const formData = {
+                name: document.getElementById('recName').value.trim(),
+                email: document.getElementById('recEmail').value.trim(),
+                phone: document.getElementById('recPhone').value.trim(),
+                whatsapp: document.getElementById('recWhatsapp').value.trim(),
+                classRoll: document.getElementById('recRoll').value.trim(),
+                department: document.getElementById('recDepartment').value,
+                year: document.getElementById('recYear').value,
+                position: role,
+                whyJoin: whyJoin,
+                roleSpecificData: JSON.stringify(roleData)
+            };
+            
+            try {
+                const response = await fetch('/api/recruitment/apply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+                    document.getElementById('stepSuccess').classList.add('active');
+                    document.getElementById('progressFill').style.width = '100%';
+                } else {
+                    alert(data.message || 'Something went wrong. Please try again.');
+                    btn.disabled = false;
+                    btn.innerHTML = 'Submit Application <i class="fas fa-paper-plane"></i>';
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('Network error. Please try again.');
+                btn.disabled = false;
+                btn.innerHTML = 'Submit Application <i class="fas fa-paper-plane"></i>';
+            }
+        }
+    </script>
+</body>
+</html>

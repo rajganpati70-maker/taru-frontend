@@ -6,7 +6,20 @@
   <component name="ChangeListManager">
     <list default="true" id="0e0a08ce-4dcb-4a0e-854f-c95ddc38a325" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/backend/.env.example" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TARUGUARDIANS FIRST PAGE.html" beforeDir="false" afterPath="$PROJECT_DIR$/TARUGUARDIANS FIRST PAGE.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth.html" beforeDir="false" afterPath="$PROJECT_DIR$/auth.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/server.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/server.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend-auth.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend-auth.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/responsive event page.html" beforeDir="false" afterPath="$PROJECT_DIR$/responsive event page.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/responsive instagram highlight.html" beforeDir="false" afterPath="$PROJECT_DIR$/responsive instagram highlight.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/responsive interview.html" beforeDir="false" afterPath="$PROJECT_DIR$/responsive interview.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/responsive part mobile.html" beforeDir="false" afterPath="$PROJECT_DIR$/responsive part mobile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/responsive roadmap 12.html" beforeDir="false" afterPath="$PROJECT_DIR$/responsive roadmap 12.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resposnsivealumnipage24.html" beforeDir="false" afterPath="$PROJECT_DIR$/resposnsivealumnipage24.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/taru wing GD.html" beforeDir="false" afterPath="$PROJECT_DIR$/taru wing GD.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/taru wing photographer.html" beforeDir="false" afterPath="$PROJECT_DIR$/taru wing photographer.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/taru wing web.html" beforeDir="false" afterPath="$PROJECT_DIR$/taru wing web.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,28 +48,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "JavaScript Debug.resposnive event page 2.html.executor": "Run",
-    "JavaScript Debug.taruguardians first page experiment.html.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Node.js.passport.js.executor": "Debug",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/ganpa/Downloads/Taru Backend",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;JavaScript Debug.resposnive event page 2.html.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.taruguardians first page experiment.html.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Node.js.passport.js.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/ganpa/Downloads/Taru Backend&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Aditya\Downloads\Taruguardians Web" />
@@ -177,6 +190,7 @@
       <workItem from="1764743883138" duration="7407000" />
       <workItem from="1764787007926" duration="699000" />
       <workItem from="1775423608682" duration="2847000" />
+      <workItem from="1775501497889" duration="4166000" />
     </task>
     <servers />
   </component>

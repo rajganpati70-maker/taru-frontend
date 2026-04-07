@@ -511,7 +511,10 @@
                 <a href="TARUGUARDIANS FIRST PAGE.html#team">Team</a>
             </div>
         </div>
-        <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="navbar-blog-btn">Our Blog</a>
+        <a href="auth.html" class="navbar-blog-btn auth-login-btn">Login</a>
+        <div class="auth-user-menu" style="display:none;">
+            <a href="dashboard.html" class="navbar-blog-btn">Dashboard</a>
+        </div>
         <div class="hamburger">≡</div>
     </div>
     <!-- Mobile Menu -->
@@ -522,9 +525,11 @@
         <a href="TARUGUARDIANS FIRST PAGE.html#roadmaps">Roadmap</a>
         <a href="TARUGUARDIANS FIRST PAGE.html#projects">Placement Guide</a>
         <a href="TARUGUARDIANS FIRST PAGE.html#team">Team</a>
-        <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="navbar-blog-btn">Our Blog</a>
+        <a href="auth.html" class="auth-login-btn" style="color:#D4AF37;font-weight:700;">Login</a>
+        <a href="dashboard.html" class="auth-user-menu" style="display:none;color:#D4AF37;font-weight:700;">Dashboard</a>
     </div>
 </header>
+<script src="frontend-auth.js"></script>
 <!-- Main SPA Content Area -->
 <div id="spa-content" class="mt-16">
     <!-- Home/Main Page -->
@@ -969,7 +974,7 @@
     document.addEventListener('DOMContentLoaded', function() {
         const hamburger = document.querySelector('.hamburger');
         const mobileMenu = document.querySelector('.mobile-menu');
-        const navLinks = document.querySelectorAll('.navbar-links a, .mobile-menu a, .navbar-blog-btn');
+        const navLinks = document.querySelectorAll('.navbar-links a, .mobile-menu a');
 
         hamburger.addEventListener('click', function() {
             mobileMenu.classList.toggle('active');
@@ -978,17 +983,18 @@
 
         navLinks.forEach(link => {
             link.addEventListener('click', function(e) {
-                e.preventDefault();
                 const href = this.getAttribute('href');
-                if (this.classList.contains('navbar-blog-btn')) {
-                    window.open('https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about', '_blank');
-                    return;
-                }
+                if (!href || !href.startsWith('#')) return;
+                e.preventDefault();
                 window.location.href = href;
                 mobileMenu.classList.remove('active');
                 hamburger.textContent = '≡';
             });
         });
+        
+        if (typeof TaruAuth !== 'undefined') {
+            TaruAuth.updateNavbar();
+        }
     });
 
     function navigate(page) {

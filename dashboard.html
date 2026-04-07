@@ -56,12 +56,45 @@
             display: flex; flex-direction: column; transition: transform 0.3s ease; overflow-y: auto;
         }
 
-        .sidebar-header { padding: 24px 20px; border-bottom: 1px solid var(--glass-border); text-align: center; }
+        .sidebar-header { 
+            padding: 24px 20px; 
+            border-bottom: 1px solid var(--glass-border); 
+            text-align: center; 
+            position: relative;
+        }
+        
+        .sidebar-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff00ff, #00ffff, transparent);
+        }
 
         .sidebar-logo {
-            font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 700;
-            background: linear-gradient(135deg, var(--primary), var(--gold));
-            -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 900;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            background-size: 300% auto;
+            -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 3px;
+            animation: logoShine 3s linear infinite;
+            text-shadow: 0 0 30px rgba(255,0,255,0.5);
+            position: relative;
+        }
+        
+        .sidebar-logo::before {
+            content: '⚔ ';
+        }
+        
+        .sidebar-logo::after {
+            content: ' ⚔';
+        }
+        
+        @keyframes logoShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
         }
 
         .sidebar-user {
@@ -73,28 +106,60 @@
             width: 44px; height: 44px; border-radius: 50%;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 16px; overflow: hidden; flex-shrink: 0;
-            border: 2px solid var(--primary);
+            font-weight: 900; font-size: 16px; overflow: hidden; flex-shrink: 0;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            box-shadow: 0 0 15px rgba(255,0,255,0.5), 0 0 30px rgba(0,255,255,0.3);
+            animation: avatarPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes avatarPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(255,0,255,0.5), 0 0 30px rgba(0,255,255,0.3); }
+            50% { box-shadow: 0 0 25px rgba(255,0,255,0.8), 0 0 50px rgba(0,255,255,0.5); }
         }
 
-        .sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
         .sidebar-user-info { overflow: hidden; }
-        .sidebar-user-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .sidebar-user-role { font-size: 11px; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; font-family: 'Rajdhani', sans-serif; font-weight: 600; }
+        .sidebar-user-name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(90deg, #ff00ff, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .sidebar-user-role { font-size: 11px; background: linear-gradient(90deg, #00ffff, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; letter-spacing: 1px; font-family: 'Orbitron', sans-serif; font-weight: 700; }
 
         .sidebar-nav { flex: 1; padding: 16px 12px; }
 
         .sidebar-nav-item {
             display: flex; align-items: center; gap: 12px; padding: 12px 16px;
             border-radius: 12px; color: var(--text-secondary); text-decoration: none;
-            font-size: 14px; font-weight: 500; transition: all 0.3s ease; cursor: pointer; margin-bottom: 4px;
+            font-size: 14px; font-weight: 600; transition: all 0.3s ease; cursor: pointer; margin-bottom: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sidebar-nav-item::before {
+            content: '⚡';
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-nav-item:hover::before {
+            left: 8px;
+            opacity: 1;
         }
 
-        .sidebar-nav-item:hover { background: rgba(0,240,255,0.05); color: var(--text); }
+        .sidebar-nav-item:hover { 
+            background: linear-gradient(90deg, rgba(255,0,255,0.1), transparent);
+            color: var(--text);
+            padding-left: 30px;
+            text-shadow: 0 0 10px rgba(255,0,255,0.5);
+        }
 
         .sidebar-nav-item.active {
-            background: linear-gradient(135deg, rgba(0,240,255,0.1), rgba(123,47,247,0.1));
-            color: var(--primary); border: 1px solid rgba(0,240,255,0.15);
+            background: linear-gradient(90deg, rgba(255,0,255,0.2), rgba(0,255,255,0.1));
+            color: #00ffff;
+            border: 1px solid rgba(255,0,255,0.3);
+            text-shadow: 0 0 15px rgba(0,255,255,0.8);
+            box-shadow: 0 0 20px rgba(255,0,255,0.3);
         }
 
         .sidebar-nav-item i { width: 20px; text-align: center; font-size: 16px; }
@@ -131,8 +196,44 @@
         .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 99; }
 
         /* === PAGE HEADER === */
-        .page-header { margin-bottom: 32px; }
-        .page-title { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+        .page-header { 
+            margin-bottom: 32px; 
+            position: relative;
+        }
+        .page-title { 
+            font-size: 28px; 
+            font-weight: 800; 
+            margin-bottom: 4px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShine 4s linear infinite;
+        }
+        @keyframes titleShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+        
+        .page-title::before {
+            content: '⚡';
+            margin-right: 10px;
+            -webkit-text-fill-color: #ffff00;
+        }
+        
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .page-subtitle::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
         .page-subtitle { color: var(--text-muted); font-size: 14px; }
 
         /* === STATS CARDS === */
@@ -181,14 +282,50 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
-            color: white; box-shadow: 0 4px 15px rgba(0,180,216,0.3);
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ff00ff);
+            background-size: 200% auto;
+            animation: btnGlow 3s linear infinite;
+            color: #000; 
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255,0,255,0.4);
+            border: none;
         }
 
-        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,180,216,0.4); }
+        .btn-primary:hover { 
+            transform: translateY(-2px) scale(1.02); 
+            box-shadow: 0 8px 30px rgba(255,0,255,0.6);
+        }
 
-        .btn-outline { background: transparent; border: 1px solid var(--glass-border); color: var(--text-secondary); }
-        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        @keyframes btnGlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .btn-outline { 
+            background: transparent; 
+            border: 2px solid transparent;
+            border-image: linear-gradient(90deg, #ff00ff, #00ffff) 1;
+            color: var(--text-secondary); 
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,0,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .btn-outline:hover::before {
+            left: 100%;
+        }
+        .btn-outline:hover { 
+            color: #00ffff; 
+            text-shadow: 0 0 15px rgba(0,255,255,0.8);
+        }
 
         .btn-danger { background: rgba(255,68,68,0.1); border: 1px solid rgba(255,68,68,0.3); color: var(--error); }
         .btn-danger:hover { background: rgba(255,68,68,0.2); }
@@ -196,15 +333,127 @@
         /* === PROFILE === */
         .profile-grid { display: grid; grid-template-columns: 200px 1fr; gap: 32px; }
 
-        .profile-avatar-large {
-            width: 120px; height: 120px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
-            font-size: 40px; font-weight: 800; border: 3px solid var(--primary);
-            box-shadow: 0 0 30px rgba(0,240,255,0.2); overflow: hidden;
+        .profile-avatar-container {
+            text-align: center;
         }
 
-        .profile-avatar-large img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-avatar-wrapper {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 16px;
+        }
+
+        .profile-avatar-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff, #00ffff);
+            background-size: 400% 400%;
+            border-radius: 50%;
+            animation: avatarGlow 3s ease infinite;
+            filter: blur(15px);
+            opacity: 0.6;
+        }
+
+        @keyframes avatarGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .profile-avatar-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            animation: ringRotate 4s linear infinite;
+            padding: 4px;
+        }
+
+        @keyframes ringRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-avatar-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a0a1a, #1a1a3a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid #0a0a1a;
+        }
+
+        .profile-avatar-large {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0,240,255,0.5);
+        }
+
+        .profile-avatar-large img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+
+        .profile-avatar-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 2s linear infinite;
+            background-size: 200% auto;
+        }
+
+        @keyframes textShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .avatar-upload-btn {
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            background-size: 200% auto;
+            animation: btnGradient 3s linear infinite;
+            border: none;
+            color: #000;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+        }
+
+        .avatar-upload-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255,0,255,0.5);
+        }
+
+        @keyframes btnGradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
 
         .profile-details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
@@ -365,6 +614,7 @@
             <a class="sidebar-nav-item" data-section="profile" onclick="switchSection('profile')"><i class="fas fa-user"></i> Profile</a>
             <a class="sidebar-nav-item" data-section="certificates" onclick="switchSection('certificates')"><i class="fas fa-certificate"></i> Certificates</a>
             <a class="sidebar-nav-item" data-section="submissions" onclick="switchSection('submissions')"><i class="fas fa-file-alt"></i> Submissions</a>
+            <a class="sidebar-nav-item active" data-section="applications" onclick="switchSection('applications')"><i class="fas fa-paper-plane"></i> My Applications</a>
             <a class="sidebar-nav-item" data-section="settings" onclick="switchSection('settings')"><i class="fas fa-cog"></i> Settings</a>
             <a class="sidebar-nav-item" href="TARUGUARDIANS FIRST PAGE.html"><i class="fas fa-home"></i> Back to Home</a>
         </nav>
@@ -402,9 +652,20 @@
             <div class="page-header"><h1 class="page-title">My Profile</h1><p class="page-subtitle">Manage your personal information</p></div>
             <div class="dash-section">
                 <div class="profile-grid">
-                    <div style="text-align:center;">
-                        <div class="profile-avatar-large" id="profileAvatarLarge"><span id="profileAvatarText">U</span></div>
-                        <button class="btn btn-outline" onclick="document.getElementById('avatarUpload').click()" style="margin-top:8px;"><i class="fas fa-camera"></i> Change Photo</button>
+                    <div class="profile-avatar-container">
+                        <div class="profile-avatar-wrapper">
+                            <div class="profile-avatar-glow"></div>
+                            <div class="profile-avatar-ring"></div>
+                            <div class="profile-avatar-inner">
+                                <div class="profile-avatar-large" id="profileAvatarLarge">
+                                    <img id="profileAvatarImg" src="" alt="" style="display:none;">
+                                    <span class="profile-avatar-text" id="profileAvatarText">U</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="avatar-upload-btn" onclick="document.getElementById('avatarUpload').click()">
+                            <i class="fas fa-camera"></i> UPLOAD PHOTO
+                        </button>
                         <input type="file" id="avatarUpload" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
                     </div>
                     <div>
@@ -462,6 +723,17 @@
                 <div id="accountInfo"></div>
             </div>
         </div>
+
+        <!-- MY APPLICATIONS -->
+        <div class="tab-content" id="section-applications">
+            <div class="page-header"><h1 class="page-title">My Applications</h1><p class="page-subtitle">Track your recruitment applications</p></div>
+            <div class="dash-section">
+                <div class="section-header"><h2 class="section-title"><i class="fas fa-paper-plane"></i> Applied Positions</h2></div>
+                <div id="applicationsTable">
+                    <div class="empty-state"><i class="fas fa-paper-plane"></i><p>Loading your applications...</p></div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Add Certificate Modal -->
@@ -482,7 +754,7 @@
 
     <script src="frontend-auth.js"></script>
     <script>
-        if (!TaruAuth.requireAuth()) { /* redirects */ }
+        if (!TaruAuth.requireUser()) { /* redirects */ }
 
         var userData = null;
 
@@ -510,7 +782,6 @@
             document.getElementById('sidebarUserName').textContent = userData.name || 'User';
             document.getElementById('sidebarUserRole').textContent = userData.role || 'Member';
             document.getElementById('sidebarAvatarText').textContent = initial;
-            document.getElementById('profileAvatarText').textContent = initial;
             document.getElementById('profileName').value = userData.name || '';
             document.getElementById('profileEmail').value = userData.email || '';
             document.getElementById('profilePhone').value = userData.phone || '';
@@ -518,8 +789,19 @@
             document.getElementById('profileYear').value = userData.year || '';
             document.getElementById('profileBio').value = userData.bio || '';
             if (userData.profilePicture) {
-                document.getElementById('profileAvatarLarge').innerHTML = '<img src="' + userData.profilePicture + '" alt="Avatar">';
-                document.getElementById('sidebarAvatar').innerHTML = '<img src="' + userData.profilePicture + '" alt="" style="width:100%;height:100%;object-fit:cover;">';
+                var profileImg = document.getElementById('profileAvatarImg');
+                var profileText = document.getElementById('profileAvatarText');
+                profileImg.src = userData.profilePicture;
+                profileImg.style.display = 'block';
+                profileText.style.display = 'none';
+                var sidebarAvatar = document.getElementById('sidebarAvatar');
+                if (sidebarAvatar) {
+                    sidebarAvatar.innerHTML = '<img src="' + userData.profilePicture + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+                }
+            } else {
+                document.getElementById('profileAvatarText').textContent = initial;
+                document.getElementById('profileAvatarText').style.display = 'block';
+                document.getElementById('profileAvatarImg').style.display = 'none';
             }
         }
 
@@ -557,17 +839,32 @@
 
         async function addCertificate(e) {
             e.preventDefault();
+            var certName = document.getElementById('certName').value.trim();
+            if (!certName) {
+                showNotification('Please enter certificate name', 'error');
+                return;
+            }
             var formData = new FormData();
-            formData.append('certificateName', document.getElementById('certName').value.trim());
+            formData.append('certificateName', certName);
             formData.append('description', document.getElementById('certDesc').value.trim());
             var file = document.getElementById('certFile').files[0];
             if (file) formData.append('certificate', file);
             try {
-                var res = await TaruAuth.authFetch('/users/certificates', { method: 'POST', body: formData, headers: { 'Authorization': 'Bearer ' + TaruAuth.getToken() } });
+                var res = await TaruAuth.authFetch('/users/certificates', { method: 'POST', body: formData });
                 var data = await res.json();
-                if (data.success) { showNotification('Certificate added!', 'success'); closeModal('addCertModal'); initDashboard(); }
-                else { showNotification(data.message || 'Failed', 'error'); }
-            } catch (err) { showNotification('Error adding certificate', 'error'); }
+                if (data.success) { 
+                    showNotification('Certificate added successfully!', 'success'); 
+                    closeModal('addCertModal'); 
+                    document.getElementById('certName').value = '';
+                    document.getElementById('certDesc').value = '';
+                    document.getElementById('certFile').value = '';
+                    initDashboard(); 
+                }
+                else { showNotification(data.message || 'Failed to add certificate', 'error'); }
+            } catch (err) { 
+                console.error('Certificate error:', err); 
+                showNotification('Error adding certificate. Please try again.', 'error'); 
+            }
         }
 
         async function deleteCertificate(certId) {
@@ -595,6 +892,74 @@
             recentDiv.innerHTML = rHTML + '</tbody></table>';
         }
 
+        async function loadApplications() {
+            var user = TaruAuth.getUser();
+            if (!user || !user.email) return;
+            
+            try {
+                var res = await TaruAuth.authFetch('/recruitment/user/' + encodeURIComponent(user.email));
+                var data = await res.json();
+                var container = document.getElementById('applicationsTable');
+                
+                if (data.success && data.data && data.data.length > 0) {
+                    var html = '<table class="dash-table"><thead><tr><th>Position</th><th>Department</th><th>Year</th><th>Applied On</th><th>Status</th></tr></thead><tbody>';
+                    data.data.forEach(function(app) {
+                        var statusClass = app.status || 'pending';
+                        html += '<tr>';
+                        html += '<td><strong style="color: #00f0ff;">' + escapeHtml(app.position) + '</strong></td>';
+                        html += '<td>' + escapeHtml(app.department) + '</td>';
+                        html += '<td>' + escapeHtml(app.year) + '</td>';
+                        html += '<td>' + new Date(app.submittedAt).toLocaleDateString() + '</td>';
+                        html += '<td><span class="status-badge status-' + statusClass + '">' + statusClass.charAt(0).toUpperCase() + statusClass.slice(1) + '</span></td>';
+                        html += '</tr>';
+                    });
+                    html += '</tbody></table>';
+                    
+                    // Add view details button
+                    html += '<div style="margin-top: 20px;">';
+                    html += '<button class="btn btn-outline" onclick="viewApplicationDetails(\'' + data.data[0]._id + '\')"><i class="fas fa-eye"></i> View Full Details</button>';
+                    html += '</div>';
+                    
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-paper-plane"></i><p>You haven\'t applied for any positions yet.</p><a href="recruitment.html" class="btn btn-primary" style="margin-top: 15px;">Apply Now</a></div>';
+                }
+            } catch (err) {
+                console.error('Load applications error:', err);
+                document.getElementById('applicationsTable').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error loading applications.</p></div>';
+            }
+        }
+
+        async function viewApplicationDetails(appId) {
+            try {
+                var res = await TaruAuth.authFetch('/recruitment/' + appId);
+                var data = await res.json();
+                
+                if (data.success && data.data) {
+                    var app = data.data;
+                    var details = 'Applied Position: ' + app.position + '\n';
+                    details += 'Name: ' + app.name + '\n';
+                    details += 'Email: ' + app.email + '\n';
+                    details += 'Phone: ' + app.phone + '\n';
+                    details += 'Department: ' + app.department + '\n';
+                    details += 'Year: ' + app.year + '\n';
+                    details += 'Why Join: ' + app.whyJoin + '\n';
+                    details += 'Status: ' + app.status + '\n';
+                    
+                    if (app.roleSpecificData && Object.keys(app.roleSpecificData).length > 0) {
+                        details += '\nRole-specific Details:\n';
+                        for (var key in app.roleSpecificData) {
+                            details += key + ': ' + app.roleSpecificData[key] + '\n';
+                        }
+                    }
+                    
+                    alert(details);
+                }
+            } catch (err) {
+                showNotification('Error loading details', 'error');
+            }
+        }
+
         async function updateProfile(e) {
             e.preventDefault();
             var body = { name: document.getElementById('profileName').value.trim(), phone: document.getElementById('profilePhone').value.trim(), college: document.getElementById('profileCollege').value.trim(), year: document.getElementById('profileYear').value.trim(), bio: document.getElementById('profileBio').value.trim() };
@@ -608,13 +973,34 @@
 
         async function uploadAvatar(input) {
             if (!input.files[0]) return;
+            
+            var file = input.files[0];
+            var reader = new FileReader();
+            
+            reader.onload = function(e) {
+                var img = document.getElementById('profileAvatarImg');
+                var text = document.getElementById('profileAvatarText');
+                img.src = e.target.result;
+                img.style.display = 'block';
+                text.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+
             var formData = new FormData();
-            formData.append('profilePicture', input.files[0]);
+            formData.append('profilePicture', file);
             try {
-                var res = await TaruAuth.authFetch('/users/profile', { method: 'PUT', body: formData, headers: { 'Authorization': 'Bearer ' + TaruAuth.getToken() } });
+                var res = await TaruAuth.authFetch('/users/profile', { method: 'PUT', body: formData });
                 var data = await res.json();
-                if (data.success) { TaruAuth.saveAuth(TaruAuth.getToken(), TaruAuth.getRefreshToken(), data.user); showNotification('Avatar updated!', 'success'); initDashboard(); }
-            } catch (err) { showNotification('Error', 'error'); }
+                if (data.success) { 
+                    TaruAuth.saveAuth(TaruAuth.getToken(), TaruAuth.getRefreshToken(), data.user); 
+                    showNotification('Profile photo updated!', 'success'); 
+                    initDashboard(); 
+                } else {
+                    showNotification(data.message || 'Upload failed', 'error');
+                }
+            } catch (err) { 
+                showNotification('Error uploading avatar', 'error'); 
+            }
         }
 
         async function changePassword(e) {
@@ -648,6 +1034,11 @@
             if (navItem) navItem.classList.add('active');
             document.getElementById('sidebar').classList.remove('open');
             document.getElementById('sidebarOverlay').classList.remove('show');
+            
+            // Load applications when switching to applications section
+            if (section === 'applications') {
+                loadApplications();
+            }
         }
 
         function toggleSidebar() {
@@ -666,6 +1057,43 @@
         }
 
         function escapeHtml(text) { var div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+
+        // === Anime Floating Particles ===
+        function createAnimeParticles() {
+            var container = document.createElement('div');
+            container.id = 'anime-particles';
+            container.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;';
+            document.body.appendChild(container);
+            
+            var particles = ['✦', '⚡', '❀', '✿', '★', '☆', '⚔', '✧', '❦', '☯'];
+            var colors = ['#ff00ff', '#00ffff', '#ffff00', '#ff69b4', '#00ff88'];
+            
+            for (var i = 0; i < 20; i++) {
+                (function(index) {
+                    setTimeout(function() {
+                        var particle = document.createElement('div');
+                        particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+                        particle.style.cssText = 
+                            'position:absolute;' +
+                            'font-size:' + (15 + Math.random() * 25) + 'px;' +
+                            'left:' + Math.random() * 100 + '%;' +
+                            'top:100%;' +
+                            'color:' + colors[Math.floor(Math.random() * colors.length)] + ';' +
+                            'opacity:0.4;' +
+                            'animation:floatUp ' + (8 + Math.random() * 8) + 's linear infinite;' +
+                            'animation-delay:' + (Math.random() * 5) + 's;' +
+                            'text-shadow:0 0 20px currentColor;';
+                        container.appendChild(particle);
+                    }, index * 500);
+                })(i);
+            }
+            
+            var style = document.createElement('style');
+            style.textContent = '@keyframes floatUp {0%{transform:translateY(0) rotate(0deg);opacity:0.4;}50%{opacity:0.8;}100%{transform:translateY(-100vh) rotate(360deg);opacity:0;}}';
+            document.head.appendChild(style);
+        }
+        
+        createAnimeParticles();
 
         initDashboard();
     </script>

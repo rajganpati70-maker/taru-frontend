@@ -4323,9 +4323,6 @@
                 <a href="#team" class="custom-cursor">Team</a>
             </nav>
         </div>
-        <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" id="nonTechBtn" class="navbar-blog-btn custom-cursor">Our Blog</a>
-
-        <!-- Auth Buttons -->
         <a href="auth.html" class="navbar-blog-btn custom-cursor auth-login-btn" style="margin-left:12px;background:linear-gradient(90deg,#1a8a3f 0%,#0d9e5e 100%);">Login</a>
         <div class="auth-user-menu" style="display:none;align-items:center;gap:10px;margin-left:12px;">
             <img class="auth-user-avatar" src="" alt="" style="width:34px;height:34px;border-radius:50%;border:2px solid #3b82f6;object-fit:cover;">
@@ -4355,6 +4352,12 @@
                 The Sole Architect of Your Tech and Non-Tech Ascent<br>
                 Beyond the Code, Beyond the Ordinary,<br>
                 The Fusion of 95% Tech, 5% Non-Tech, Equip, Build, and Conquer with Our Roadmaps and Placement Guides</p>
+            <!-- Be a part of TaruGuardians - Right after heading text -->
+            <div style="margin-top: 30px;">
+                <h3 style="color: #00f0ff; font-size: 24px; font-weight: 700; margin-bottom: 10px;">Be a part of TaruGuardians</h3>
+                <p style="color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 18px;">Join TaruGuardians to learn, grow, and lead.</p>
+                <a href="recruitment.html" style="display: inline-block; text-decoration: none; background: linear-gradient(90deg, #00f0ff, #00b4d8); color: #000; font-size: 15px; font-weight: 700; padding: 12px 35px; border-radius: 25px; box-shadow: 0 4px 25px rgba(0,240,255,0.4);">Apply Now →</a>
+            </div>
         </div>
 
         <!-- Slideshow Section Added Here -->
@@ -4949,10 +4952,17 @@
         </div>
 
 
-
+ 
 
     </div>
-    <div class="alumni-content" style="margin-top: 96px;">
+
+    <!-- Recruitment CTA at Top - Above Main Heading -->
+    <div style="position: absolute; top: 38%; left: 50%; transform: translateX(-50%); text-align: center; z-index: 20;">
+        <h3 style="color: #fff; font-size: 28px; font-weight: 700; margin-bottom: 12px; text-shadow: 0 0 20px rgba(0,240,255,0.5);">Be a part of TaruGuardians</h3>
+        <p style="color: rgba(255,255,255,0.8); font-size: 14px; margin-bottom: 18px; max-width: 450px;">Join TaruGuardians to learn, grow, and lead.</p>
+        <a href="recruitment.html" style="display: inline-block; text-decoration: none; background: linear-gradient(90deg, #00f0ff, #00b4d8); color: #000; font-size: 16px; font-weight: 700; padding: 14px 40px; border-radius: 30px; box-shadow: 0 4px 30px rgba(0,240,255,0.4); transition: all 0.3s;">Apply Now →</a>
+    </div>
+
         <h2 class="alumni-title">TaruGuardians Alumni</h2>
         <div class="alumni-row">
             <div class="alumni-card">
@@ -5030,6 +5040,129 @@
     </a>
 </section>
 
+<!-- RECRUITMENT MODAL -->
+<div id="recruitmentModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; padding: 20px;">
+    <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 20px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; border: 1px solid rgba(255,255,255,0.1);">
+        <button onclick="closeRecruitmentModal()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; z-index: 10;">&times;</button>
+        
+        <!-- Progress Bar -->
+        <div style="height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin: 0;">
+            <div id="formProgress" style="height: 100%; background: linear-gradient(90deg, #00f0ff, #ff2d75); width: 33%; transition: width 0.3s ease; border-radius: 2px;"></div>
+        </div>
+        
+        <div style="padding: 30px;">
+            <!-- Step 1: Basic Info -->
+            <div id="step1" class="form-step">
+                <h2 style="color: #fff; font-size: 1.5rem; margin-bottom: 25px; text-align: center;">
+                    <span style="color: #00f0ff;">Join</span> TaruGuardians
+                </h2>
+                <div style="display: grid; gap: 15px;">
+                    <input type="text" id="recName" placeholder="Full Name *" style="width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem; outline: none;">
+                    <input type="email" id="recEmail" placeholder="Email Address *" style="width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem; outline: none;">
+                    <input type="tel" id="recPhone" placeholder="Phone Number *" style="width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem; outline: none;">
+                    <input type="text" id="recWhatsapp" placeholder="WhatsApp Number *" style="width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem; outline: none;">
+                    <input type="text" id="recRoll" placeholder="Class Roll Number *" style="width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem; outline: none;">
+                    <select id="recDepartment" style="width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; font-size: 1rem; outline: none;">
+                        <option value="" style="color: #000;">Select Department *</option>
+                        <option value="CSE" style="color: #000;">Computer Science & Engineering</option>
+                        <option value="IT" style="color: #000;">Information Technology</option>
+                        <option value="ECE" style="color: #000;">Electronics & Communication</option>
+                        <option value="EE" style="color: #000;">Electrical Engineering</option>
+                        <option value="ME" style="color: #000;">Mechanical Engineering</option>
+                        <option value="CE" style="color: #000;">Civil Engineering</option>
+                        <option value="Other" style="color: #000;">Other</option>
+                    </select>
+                    <select id="recYear" style="width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; font-size: 1rem; outline: none;">
+                        <option value="" style="color: #000;">Select Year *</option>
+                        <option value="1st" style="color: #000;">1st Year</option>
+                        <option value="2nd" style="color: #000;">2nd Year</option>
+                        <option value="3rd" style="color: #000;">3rd Year</option>
+                        <option value="4th" style="color: #000;">4th Year</option>
+                    </select>
+                </div>
+                <button onclick="nextStep(2)" style="width: 100%; margin-top: 20px; background: linear-gradient(135deg, #00f0ff, #00b4d8); color: #000; border: none; padding: 14px; font-size: 1rem; font-weight: 600; border-radius: 10px; cursor: pointer;">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+            
+            <!-- Step 2: Role Selection -->
+            <div id="step2" class="form-step" style="display: none;">
+                <h2 style="color: #fff; font-size: 1.5rem; margin-bottom: 25px; text-align: center;">
+                    Choose Your <span style="color: #ff2d75;">Role</span>
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                    <label class="role-option" style="background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; cursor: pointer; transition: all 0.3s; text-align: center;">
+                        <input type="radio" name="recPosition" value="Public Relation" style="display: none;">
+                        <i class="fas fa-bullhorn" style="font-size: 1.5rem; color: #00f0ff; margin-bottom: 8px;"></i>
+                        <div style="color: #fff; font-size: 0.9rem; font-weight: 500;">Public Relation</div>
+                    </label>
+                    <label class="role-option" style="background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; cursor: pointer; transition: all 0.3s; text-align: center;">
+                        <input type="radio" name="recPosition" value="Web/App Developer" style="display: none;">
+                        <i class="fas fa-code" style="font-size: 1.5rem; color: #7b2ff7; margin-bottom: 8px;"></i>
+                        <div style="color: #fff; font-size: 0.9rem; font-weight: 500;">Web/App Developer</div>
+                    </label>
+                    <label class="role-option" style="background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; cursor: pointer; transition: all 0.3s; text-align: center;">
+                        <input type="radio" name="recPosition" value="Photographer/Videographer" style="display: none;">
+                        <i class="fas fa-camera" style="font-size: 1.5rem; color: #ff2d75; margin-bottom: 8px;"></i>
+                        <div style="color: #fff; font-size: 0.9rem; font-weight: 500;">Photographer</div>
+                    </label>
+                    <label class="role-option" style="background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; cursor: pointer; transition: all 0.3s; text-align: center;">
+                        <input type="radio" name="recPosition" value="Video Editor" style="display: none;">
+                        <i class="fas fa-video" style="font-size: 1.5rem; color: #ffd700; margin-bottom: 8px;"></i>
+                        <div style="color: #fff; font-size: 0.9rem; font-weight: 500;">Video Editor</div>
+                    </label>
+                    <label class="role-option" style="background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; cursor: pointer; transition: all 0.3s; text-align: center;">
+                        <input type="radio" name="recPosition" value="Graphics Designer" style="display: none;">
+                        <i class="fas fa-paint-brush" style="font-size: 1.5rem; color: #00ff88; margin-bottom: 8px;"></i>
+                        <div style="color: #fff; font-size: 0.9rem; font-weight: 500;">Graphics Designer</div>
+                    </label>
+                    <label class="role-option" style="background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; cursor: pointer; transition: all 0.3s; text-align: center;">
+                        <input type="radio" name="recPosition" value="Content Writer" style="display: none;">
+                        <i class="fas fa-pen" style="font-size: 1.5rem; color: #ffaa00; margin-bottom: 8px;"></i>
+                        <div style="color: #fff; font-size: 0.9rem; font-weight: 500;">Content Writer</div>
+                    </label>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button onclick="nextStep(1)" style="flex: 1; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 14px; font-size: 1rem; border-radius: 10px; cursor: pointer;"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button onclick="nextStep(3)" style="flex: 1; background: linear-gradient(135deg, #00f0ff, #00b4d8); color: #000; border: none; padding: 14px; font-size: 1rem; font-weight: 600; border-radius: 10px; cursor: pointer;">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Role-specific & Why Join -->
+            <div id="step3" class="form-step" style="display: none;">
+                <h2 style="color: #fff; font-size: 1.5rem; margin-bottom: 25px; text-align: center;">
+                    Tell Us <span style="color: #7b2ff7;">More</span>
+                </h2>
+                <div id="roleSpecificFields"></div>
+                <div style="margin-top: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Why do you want to join TaruGuardians? *</label>
+                    <textarea id="recWhyJoin" rows="4" placeholder="Share your motivation..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem; outline: none; resize: vertical;"></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button onclick="nextStep(2)" style="flex: 1; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 14px; font-size: 1rem; border-radius: 10px; cursor: pointer;"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button onclick="submitRecruitment()" id="submitBtn" style="flex: 1; background: linear-gradient(135deg, #ff2d75, #7b2ff7); color: #fff; border: none; padding: 14px; font-size: 1rem; font-weight: 600; border-radius: 10px; cursor: pointer;">Submit <i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            
+            <!-- Success Step -->
+            <div id="stepSuccess" class="form-step" style="display: none; text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+                <h2 style="color: #00ff88; font-size: 1.8rem; margin-bottom: 15px;">Application Submitted!</h2>
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 25px;">Thank you for applying to TaruGuardians. We'll review your application and get back to you soon.</p>
+                <div style="background: rgba(0,240,255,0.1); border: 1px solid rgba(0,240,255,0.3); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+                    <p style="color: #00f0ff; font-weight: 600; margin-bottom: 10px;">Join our WhatsApp Community</p>
+                    <a href="https://chat.whatsapp.com/IKUt4M5NcHVKYyoTezoJYi" target="_blank" style="color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; background: #25D366; padding: 10px 20px; border-radius: 25px; font-weight: 500;">
+                        <i class="fab fa-whatsapp"></i> Join WhatsApp Group
+                    </a>
+                </div>
+                <button onclick="closeRecruitmentModal()" style="background: linear-gradient(135deg, #00f0ff, #00b4d8); color: #000; border: none; padding: 12px 30px; font-size: 1rem; font-weight: 600; border-radius: 25px; cursor: pointer;">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.role-option:hover, .role-option:has(input:checked) { background: rgba(255,255,255,0.1) !important; border-color: #00f0ff !important; }
+</style>
+
 <footer id="footer" class="footer">
     <div style="text-align: center; margin: 20px 0;">
         <img
@@ -5055,14 +5188,6 @@
             <p>
                 (𝚁𝙾𝙾𝚃𝙴𝙳 𝙸𝙽 𝙽𝙰𝚃𝚄𝚁𝙴, 𝙳𝚁𝙸𝚅𝙴𝙽 𝙱𝚈 𝚃𝙴𝙲𝙷)
             </p>
-        </div>
-        <div class="footer-section">
-
-
-            <a href="https://medium.com/@TARUGUARDIANS_HIT-HALDIA/about" class="footer-blog-btn">
-                𝓞𝓾𝓻 𝓑𝓵𝓸𝓰
-                <span class="arrow"></span>
-            </a>
         </div>
         <div class="footer-section contact">
             <h3>𝓒𝓸𝓷𝓽𝓪𝓬𝓽</h3>
@@ -5133,6 +5258,258 @@
 
 <!-- --- JavaScript --- -->
 <script>
+    // === RECRUITMENT FORM FUNCTIONS ===
+    function openRecruitmentModal() {
+        document.getElementById('recruitmentModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        resetForm();
+    }
+    
+    function closeRecruitmentModal() {
+        document.getElementById('recruitmentModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    function resetForm() {
+        document.getElementById('step1').style.display = 'block';
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('step3').style.display = 'none';
+        document.getElementById('stepSuccess').style.display = 'none';
+        document.getElementById('formProgress').style.width = '33%';
+        
+        // Clear all fields
+        document.getElementById('recName').value = '';
+        document.getElementById('recEmail').value = '';
+        document.getElementById('recPhone').value = '';
+        document.getElementById('recWhatsapp').value = '';
+        document.getElementById('recRoll').value = '';
+        document.getElementById('recDepartment').value = '';
+        document.getElementById('recYear').value = '';
+        document.getElementById('recWhyJoin').value = '';
+        document.querySelectorAll('input[name="recPosition"]').forEach(r => r.checked = false);
+        
+        // Clear role-specific fields
+        const roleSpecific = document.getElementById('roleSpecificFields');
+        if (roleSpecific) roleSpecific.innerHTML = '';
+    }
+    
+    function nextStep(step) {
+        if (step === 2 && !validateStep1()) return;
+        if (step === 3 && !validateStep2()) return;
+        
+        document.querySelectorAll('.form-step').forEach(s => s.style.display = 'none');
+        document.getElementById('step' + step).style.display = 'block';
+        
+        // Update progress bar
+        const progress = step === 4 ? 100 : (step - 1) * 33;
+        document.getElementById('formProgress').style.width = progress + '%';
+        
+        // If going to step 3, render role-specific fields
+        if (step === 3) {
+            renderRoleSpecificFields();
+        }
+    }
+    
+    function validateStep1() {
+        const name = document.getElementById('recName').value.trim();
+        const email = document.getElementById('recEmail').value.trim();
+        const phone = document.getElementById('recPhone').value.trim();
+        const whatsapp = document.getElementById('recWhatsapp').value.trim();
+        const roll = document.getElementById('recRoll').value.trim();
+        const department = document.getElementById('recDepartment').value;
+        const year = document.getElementById('recYear').value;
+        
+        if (!name || !email || !phone || !whatsapp || !roll || !department || !year) {
+            alert('Please fill in all required fields');
+            return false;
+        }
+        
+        if (!email.includes('@')) {
+            alert('Please enter a valid email');
+            return false;
+        }
+        
+        return true;
+    }
+    
+    function validateStep2() {
+        const position = document.querySelector('input[name="recPosition"]:checked');
+        if (!position) {
+            alert('Please select a role');
+            return false;
+        }
+        return true;
+    }
+    
+    function renderRoleSpecificFields() {
+        const position = document.querySelector('input[name="recPosition"]:checked').value;
+        const container = document.getElementById('roleSpecificFields');
+        
+        let html = '';
+        
+        if (position === 'Web/App Developer') {
+            html = `
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Programming Languages you know *</label>
+                    <input type="text" id="recLanguages" placeholder="e.g., Python, JavaScript, Java..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Projects (GitHub/Live Links)</label>
+                    <textarea id="recProjects" rows="3" placeholder="Share your project links..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem; resize: vertical;"></textarea>
+                </div>
+            `;
+        } else if (position === 'Photographer/Videographer') {
+            html = `
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Camera/Equipment you have *</label>
+                    <input type="text" id="recCamera" placeholder="e.g., DSLR, Mirrorless, Smartphone..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Portfolio/Work Samples (Links or PDF)</label>
+                    <input type="text" id="recPortfolio" placeholder="Google Drive/Dropbox/Behance links..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Upload PDF with sample links (optional)</label>
+                    <input type="file" id="recSamplePdf" accept=".pdf" style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Photography Certificate/Achievements (optional)</label>
+                    <input type="file" id="recCertificate" accept=".pdf,.jpg,.jpeg,.png,.webp" style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+            `;
+        } else if (position === 'Video Editor') {
+            html = `
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Video Editing Software you use *</label>
+                    <input type="text" id="recSoftware" placeholder="e.g., Premiere Pro, DaVinci Resolve, Final Cut..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Video Samples (YouTube/Vimeo Links)</label>
+                    <input type="text" id="recVideoSamples" placeholder="Your edited videos links..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+            `;
+        } else if (position === 'Graphics Designer') {
+            html = `
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Design Tools you use *</label>
+                    <input type="text" id="recDesignTools" placeholder="e.g., Photoshop, Illustrator, Figma..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Design Portfolio (Links)</label>
+                    <input type="text" id="recDesignPortfolio" placeholder="Behance/Dribbble/Instagram links..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+            `;
+        } else if (position === 'Content Writer') {
+            html = `
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Writing Samples/Blogs (Links)</label>
+                    <input type="text" id="recWritingSamples" placeholder="Medium/Blog/Article links..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Topics you can write about</label>
+                    <input type="text" id="recTopics" placeholder="e.g., Tech, Lifestyle, Education..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+            `;
+        } else if (position === 'Public Relation') {
+            html = `
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Social Media Handles</label>
+                    <input type="text" id="recSocialHandles" placeholder="Instagram/LinkedIn/Twitter handles..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 8px; display: block;">Any PR Experience?</label>
+                    <textarea id="recPRExperience" rows="3" placeholder="Describe your PR experience..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem; resize: vertical;"></textarea>
+                </div>
+            `;
+        }
+        
+        container.innerHTML = html;
+    }
+    
+    async function submitRecruitment() {
+        const whyJoin = document.getElementById('recWhyJoin').value.trim();
+        if (!whyJoin) {
+            alert('Please tell us why you want to join TaruGuardians');
+            return;
+        }
+        
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+        
+        const position = document.querySelector('input[name="recPosition"]:checked').value;
+        const roleSpecificData = {};
+        
+        // Collect role-specific data
+        if (position === 'Web/App Developer') {
+            roleSpecificData.languages = document.getElementById('recLanguages').value;
+            roleSpecificData.projects = document.getElementById('recProjects').value;
+        } else if (position === 'Photographer/Videographer') {
+            roleSpecificData.camera = document.getElementById('recCamera').value;
+            roleSpecificData.portfolio = document.getElementById('recPortfolio').value;
+        } else if (position === 'Video Editor') {
+            roleSpecificData.software = document.getElementById('recSoftware').value;
+            roleSpecificData.videoSamples = document.getElementById('recVideoSamples').value;
+        } else if (position === 'Graphics Designer') {
+            roleSpecificData.tools = document.getElementById('recDesignTools').value;
+            roleSpecificData.portfolio = document.getElementById('recDesignPortfolio').value;
+        } else if (position === 'Content Writer') {
+            roleSpecificData.samples = document.getElementById('recWritingSamples').value;
+            roleSpecificData.topics = document.getElementById('recTopics').value;
+        } else if (position === 'Public Relation') {
+            roleSpecificData.socialHandles = document.getElementById('recSocialHandles').value;
+            roleSpecificData.experience = document.getElementById('recPRExperience').value;
+        }
+        
+        const formData = new FormData();
+        formData.append('name', document.getElementById('recName').value.trim());
+        formData.append('email', document.getElementById('recEmail').value.trim());
+        formData.append('phone', document.getElementById('recPhone').value.trim());
+        formData.append('whatsapp', document.getElementById('recWhatsapp').value.trim());
+        formData.append('classRoll', document.getElementById('recRoll').value.trim());
+        formData.append('department', document.getElementById('recDepartment').value);
+        formData.append('year', document.getElementById('recYear').value);
+        formData.append('position', position);
+        formData.append('whyJoin', whyJoin);
+        formData.append('roleSpecificData', JSON.stringify(roleSpecificData));
+        
+        if (position === 'Photographer/Videographer') {
+            const samplePdf = document.getElementById('recSamplePdf');
+            const certificate = document.getElementById('recCertificate');
+            if (samplePdf && samplePdf.files[0]) formData.append('samplePdf', samplePdf.files[0]);
+            if (certificate && certificate.files[0]) formData.append('certificate', certificate.files[0]);
+        }
+        
+        try {
+            const response = await fetch('/api/recruitment/apply', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                document.querySelectorAll('.form-step').forEach(s => s.style.display = 'none');
+                document.getElementById('stepSuccess').style.display = 'block';
+                document.getElementById('formProgress').style.width = '100%';
+            } else {
+                alert(data.message || 'Something went wrong. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Submit <i class="fas fa-paper-plane"></i>';
+            }
+        } catch (error) {
+            console.error('Submission error:', error);
+            alert('Network error. Please try again.');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Submit <i class="fas fa-paper-plane"></i>';
+        }
+    }
+    
+    // Close modal on outside click
+    document.getElementById('recruitmentModal').addEventListener('click', function(e) {
+        if (e.target === this) closeRecruitmentModal();
+    });
+    
     document.addEventListener('DOMContentLoaded', function() {
         // Initialize slideshows
         initSlideshow('left-slideshow');
@@ -5429,8 +5806,10 @@
 
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (!href || !href.startsWith('#')) return;
                 e.preventDefault();
-                const targetId = link.getAttribute('href').substring(1);
+                const targetId = href.substring(1);
                 if (targetId === 'tech-wheel') {
                     isNavigating = false;
                 } else {
@@ -5450,8 +5829,6 @@
                             isNavigating = false;
                         }, 1000);
                     }
-                } else {
-                    window.location.href = 'index.html#' + targetId;
                 }
             });
         });

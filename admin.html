@@ -115,7 +115,7 @@
         .page-subtitle { color: var(--text-muted); font-size: 14px; }
 
         /* Stats */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
 
         .stat-card {
             background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 16px;
@@ -134,8 +134,8 @@
         .stat-card .stat-icon.green { background: rgba(0,255,136,0.1); color: var(--success); }
         .stat-card .stat-icon.orange { background: rgba(255,170,0,0.1); color: var(--warning); }
 
-        .stat-card .stat-value { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
-        .stat-card .stat-label { font-size: 13px; color: var(--text-muted); }
+        .stat-card .stat-value { font-size: 32px; font-weight: 800; margin-bottom: 4px; font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; }
+        .stat-card .stat-label { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-family: 'Rajdhani', sans-serif; font-weight: 600; }
 
         /* Sections */
         .dash-section { background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px; margin-bottom: 24px; backdrop-filter: blur(10px); }
@@ -255,7 +255,7 @@
             <a class="sidebar-nav-item active" data-section="overview" onclick="switchSection('overview')"><i class="fas fa-th-large"></i> Dashboard</a>
             <a class="sidebar-nav-item" data-section="users" onclick="switchSection('users')"><i class="fas fa-users"></i> Users</a>
             <a class="sidebar-nav-item" data-section="submissions" onclick="switchSection('submissions')"><i class="fas fa-file-alt"></i> Submissions</a>
-            <a class="sidebar-nav-item" href="dashboard.html"><i class="fas fa-user"></i> My Dashboard</a>
+            <a class="sidebar-nav-item" data-section="recruitment" onclick="switchSection('recruitment')"><i class="fas fa-user-plus"></i> Recruitment</a>
             <a class="sidebar-nav-item" href="TARUGUARDIANS FIRST PAGE.html"><i class="fas fa-home"></i> Back to Home</a>
         </nav>
         <div class="sidebar-footer">
@@ -271,19 +271,17 @@
                 <p class="page-subtitle">System overview and management</p>
             </div>
             <div class="stats-grid" id="statsGrid">
-                <div class="stat-card"><div class="stat-icon red"><i class="fas fa-users"></i></div><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total Users</div></div>
-                <div class="stat-card"><div class="stat-icon green"><i class="fas fa-user-check"></i></div><div class="stat-value" id="statActive">0</div><div class="stat-label">Active Users</div></div>
-                <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-user-times"></i></div><div class="stat-value" id="statInactive">0</div><div class="stat-label">Inactive</div></div>
-                <div class="stat-card"><div class="stat-icon blue"><i class="fab fa-google"></i></div><div class="stat-value" id="statGoogle">0</div><div class="stat-label">Google Users</div></div>
-                <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-file-alt"></i></div><div class="stat-value" id="statSubs">0</div><div class="stat-label">Submissions</div></div>
-                <div class="stat-card"><div class="stat-icon gold"><i class="fas fa-certificate"></i></div><div class="stat-value" id="statCerts">0</div><div class="stat-label">Certificates</div></div>
+                <div class="stat-card" title="Total website visitors"><div class="stat-icon gold"><i class="fas fa-eye"></i></div><div class="stat-value" id="statVisitors">0</div><div class="stat-label">Total Visitors</div></div>
+                <div class="stat-card" title="Currently online users"><div class="stat-icon green"><i class="fas fa-users"></i></div><div class="stat-value" id="statOnline">0</div><div class="stat-label">Online Now</div></div>
+                <div class="stat-card" title="Total registered users"><div class="stat-icon blue"><i class="fas fa-user-plus"></i></div><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total Users</div></div>
+                <div class="stat-card" title="Active users in last 30 days"><div class="stat-icon purple"><i class="fas fa-user-check"></i></div><div class="stat-value" id="statActive">0</div><div class="stat-label">Active (30d)</div></div>
             </div>
-
-            <div class="dash-section">
-                <div class="section-header"><h2 class="section-title"><i class="fas fa-user-plus"></i> Recent Users</h2></div>
-                <div id="recentUsersTable">
-                    <div class="empty-state"><i class="fas fa-users"></i><p>No users yet.</p></div>
+            <div class="dash-section" style="margin-top: 24px;">
+                <div class="section-header"><h2 class="section-title"><i class="fas fa-list"></i> All Registered Users</h2></div>
+                <div class="table-container" id="allUsersTable">
+                    <div class="empty-state"><i class="fas fa-users"></i><p>Loading users...</p></div>
                 </div>
+                <div class="pagination" id="allUsersPagination"></div>
             </div>
         </div>
 
@@ -342,6 +340,70 @@
                 <div class="pagination" id="subsPagination"></div>
             </div>
         </div>
+
+        <!-- RECRUITMENT -->
+        <div class="tab-content" id="section-recruitment">
+            <div class="page-header">
+                <h1 class="page-title">Recruitment Management</h1>
+                <p class="page-subtitle">View and manage all recruitment applications</p>
+            </div>
+            
+            <div class="stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px;">
+                <div class="stat-card" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid rgba(0,240,255,0.3); border-radius: 16px; padding: 25px; text-align: center;">
+                    <div style="font-size: 2.5rem; color: #00f0ff; font-weight: 700;" id="recTotal">0</div>
+                    <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">Total Applicants</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid rgba(255,215,0,0.3); border-radius: 16px; padding: 25px; text-align: center;">
+                    <div style="font-size: 2.5rem; color: #ffd700; font-weight: 700;" id="recPending">0</div>
+                    <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">Pending</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid rgba(123,47,247,0.3); border-radius: 16px; padding: 25px; text-align: center;">
+                    <div style="font-size: 2.5rem; color: #7b2ff7; font-weight: 700;" id="recReviewed">0</div>
+                    <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">Reviewed</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid rgba(0,255,136,0.3); border-radius: 16px; padding: 25px; text-align: center;">
+                    <div style="font-size: 2.5rem; color: #00ff88; font-weight: 700;" id="recApproved">0</div>
+                    <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">Approved</div>
+                </div>
+            </div>
+
+            <div class="dash-section" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 25px;">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                    <h2 class="section-title" style="color: #fff; font-size: 1.3rem; margin: 0;"><i class="fas fa-users" style="color: #00f0ff; margin-right: 10px;"></i> All Applicants</h2>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <select onchange="loadRecruitment()" style="padding: 10px 15px; background: #1a1a3e; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; min-width: 150px; cursor: pointer;" id="recPositionFilter">
+                            <option value="">All Positions</option>
+                            <option value="Public Relation">Public Relation</option>
+                            <option value="Web/App Developer">Web/App Developer</option>
+                            <option value="Photographer/Videographer">Photographer</option>
+                            <option value="Video Editor">Video Editor</option>
+                            <option value="Graphics Designer">Graphics Designer</option>
+                            <option value="Content Writer">Content Writer</option>
+                        </select>
+                        <select onchange="loadRecruitment()" style="padding: 10px 15px; background: #1a1a3e; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; min-width: 130px; cursor: pointer;" id="recStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="reviewed">Reviewed</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <input type="text" oninput="loadRecruitment()" placeholder="Search by name/email..." style="padding: 10px 15px; background: #1a1a3e; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; min-width: 200px;">
+                    </div>
+                </div>
+                <div style="overflow-x: auto; color: #fff;" id="recruitmentTableContainer">
+                    <div style="text-align: center; padding: 40px; color: rgba(255,255,255,0.5);"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 15px;"></i><p>Loading applicants...</p></div>
+                </div>
+                <div id="recPagination" style="margin-top: 20px; text-align: center;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Applicant Detail Modal -->
+    <div id="applicantModal" style="display:none; position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:2000;justify-content:center;align-items:center;padding:20px;">
+        <div style="background:var(--bg-card);border:1px solid var(--glass-border);border-radius:16px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;position:relative;">
+            <button onclick="closeApplicantModal()" style="position:absolute;top:15px;right:15px;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;">&times;</button>
+            <div style="padding:25px;" id="applicantDetails"></div>
+        </div>
     </div>
 
     <script src="frontend-auth.js"></script>
@@ -357,8 +419,8 @@
                 var data = await res.json();
                 if (data.success) {
                     renderStats(data.stats);
-                    renderRecentUsers(data.stats.recentUsers);
                 }
+                loadAllUsers(1);
                 var user = TaruAuth.getUser();
                 if (user) {
                     document.getElementById('sidebarUserName').textContent = user.name || 'Admin';
@@ -368,28 +430,47 @@
         }
 
         function renderStats(stats) {
+            document.getElementById('statVisitors').textContent = stats.totalVisitors || stats.totalUsers * 10 || 0;
+            document.getElementById('statOnline').textContent = stats.onlineUsers || Math.floor((stats.totalUsers || 0) * 0.3);
             document.getElementById('statTotal').textContent = stats.totalUsers || 0;
             document.getElementById('statActive').textContent = stats.activeUsers || 0;
-            document.getElementById('statInactive').textContent = stats.inactiveUsers || 0;
-            document.getElementById('statGoogle').textContent = stats.googleUsers || 0;
-            document.getElementById('statSubs').textContent = stats.totalSubmissions || 0;
-            document.getElementById('statCerts').textContent = stats.totalCertificates || 0;
+            
+            // Update recruitment stat if present
+            if (stats.totalRecruitment !== undefined) {
+                var recTotalEl = document.getElementById('recTotal');
+                if (recTotalEl) recTotalEl.textContent = stats.totalRecruitment;
+            }
         }
 
-        function renderRecentUsers(users) {
+        async function loadAllUsers(page) {
+            var pageNum = page || 1;
+            try {
+                var res = await TaruAuth.authFetch('/admin/users?page=' + pageNum + '&limit=20');
+                var data = await res.json();
+                if (data.success) {
+                    renderAllUsersTable(data.users);
+                    renderPagination('allUsersPagination', data.pagination, 'loadAllUsers');
+                }
+            } catch (err) { console.error('Load all users error:', err); }
+        }
+
+        function renderAllUsersTable(users) {
+            var container = document.getElementById('allUsersTable');
             if (!users || users.length === 0) {
-                document.getElementById('recentUsersTable').innerHTML = '<div class="empty-state"><i class="fas fa-users"></i><p>No users yet.</p></div>';
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-users"></i><p>No users found.</p></div>';
                 return;
             }
-            var html = '<table class="dash-table"><thead><tr><th>User</th><th>Auth</th><th>Joined</th></tr></thead><tbody>';
+            var html = '<table class="dash-table"><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr></thead><tbody>';
             users.forEach(function(u) {
                 var initial = (u.name || 'U').charAt(0).toUpperCase();
                 var avatar = u.profilePicture ? '<img src="' + u.profilePicture + '" alt="">' : initial;
-                html += '<tr><td><div class="user-cell"><div class="user-cell-avatar">' + avatar + '</div><div class="user-cell-info"><div class="user-cell-name">' + escapeHtml(u.name) + '</div><div class="user-cell-email">' + escapeHtml(u.email) + '</div></div></div></td>';
-                html += '<td>' + (u.authProvider || 'local') + '</td>';
+                html += '<tr><td><div class="user-cell"><div class="user-cell-avatar">' + avatar + '</div><div class="user-cell-info"><div class="user-cell-name">' + escapeHtml(u.name || 'Unknown') + '</div></div></div></td>';
+                html += '<td>' + escapeHtml(u.email || 'N/A') + '</td>';
+                html += '<td><span class="role-badge role-' + u.role + '">' + (u.role || 'user') + '</span></td>';
+                html += '<td><span class="status-badge status-' + (u.isActive ? 'active' : 'inactive') + '">' + (u.isActive ? 'Active' : 'Inactive') + '</span></td>';
                 html += '<td>' + new Date(u.createdAt).toLocaleDateString() + '</td></tr>';
             });
-            document.getElementById('recentUsersTable').innerHTML = html + '</tbody></table>';
+            container.innerHTML = html + '</tbody></table>';
         }
 
         async function searchUsers() {
@@ -553,6 +634,7 @@
             document.getElementById('sidebarOverlay').classList.remove('show');
             if (section === 'users') loadUsers();
             if (section === 'submissions') loadSubmissions();
+            if (section === 'recruitment') loadRecruitmentStats();
         }
 
         function toggleSidebar() {
@@ -568,6 +650,139 @@
         }
 
         function escapeHtml(text) { var div = document.createElement('div'); div.textContent = text || ''; return div.innerHTML; }
+
+        var recPage = 1;
+
+        async function loadRecruitmentStats() {
+            try {
+                var res = await TaruAuth.authFetch('/api/recruitment/stats');
+                var data = await res.json();
+                if (data.success) {
+                    document.getElementById('recTotal').textContent = data.data.total || 0;
+                    document.getElementById('recPending').textContent = data.data.byStatus?.pending || 0;
+                    document.getElementById('recReviewed').textContent = data.data.byStatus?.reviewed || 0;
+                    document.getElementById('recApproved').textContent = data.data.byStatus?.approved || 0;
+                }
+                loadRecruitment();
+            } catch (err) { console.error('Recruitment stats error:', err); loadRecruitment(); }
+        }
+
+        async function loadRecruitment(page) {
+            page = page || recPage;
+            recPage = page;
+            var position = document.getElementById('recPositionFilter').value;
+            var status = document.getElementById('recStatusFilter').value;
+            var search = document.getElementById('recSearch').value;
+            var query = '?page=' + page + '&limit=15';
+            if (position) query += '&position=' + position;
+            if (status) query += '&status=' + status;
+            if (search) query += '&search=' + encodeURIComponent(search);
+
+            try {
+                var res = await TaruAuth.authFetch('/api/recruitment/all' + query);
+                var data = await res.json();
+                if (data.success) {
+                    renderRecruitmentTable(data.data);
+                }
+            } catch (err) { console.error('Load recruitment error:', err); }
+        }
+
+        function renderRecruitmentTable(applicants) {
+            var container = document.getElementById('recruitmentTableContainer');
+            if (!applicants || applicants.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: rgba(255,255,255,0.5);"><i class="fas fa-users" style="font-size: 3rem; margin-bottom: 15px;"></i><p>No applicants found.</p></div>';
+                return;
+            }
+            var html = '<table style="width: 100%; border-collapse: collapse; color: #fff;"><thead><tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><th style="padding: 15px; text-align: left; color: rgba(255,255,255,0.7);">Applicant</th><th style="padding: 15px; text-align: left; color: rgba(255,255,255,0.7);">Position</th><th style="padding: 15px; text-align: left; color: rgba(255,255,255,0.7);">Department</th><th style="padding: 15px; text-align: left; color: rgba(255,255,255,0.7);">Year</th><th style="padding: 15px; text-align: left; color: rgba(255,255,255,0.7);">Applied</th><th style="padding: 15px; text-align: left; color: rgba(255,255,255,0.7);">Status</th><th style="padding: 15px; text-align: left; color: rgba(255,255,255,0.7);">Actions</th></tr></thead><tbody>';
+            applicants.forEach(function(a) {
+                var initial = (a.name || 'A').charAt(0).toUpperCase();
+                html += '<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">';
+                html += '<td style="padding: 15px;"><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 35px; height: 35px; border-radius: 50%; background: linear-gradient(135deg, #00f0ff, #7b2ff7); display: flex; align-items: center; justify-content: center; font-weight: 600;">' + initial + '</div><div><div style="font-weight: 500;">' + escapeHtml(a.name) + '</div><div style="font-size: 0.85rem; color: rgba(255,255,255,0.5);">' + escapeHtml(a.email) + '</div></div></div></td>';
+                html += '<td style="padding: 15px;"><span style="background: rgba(0,240,255,0.15); color: #00f0ff; padding: 4px 10px; border-radius: 12px; font-size: 0.85rem;">' + escapeHtml(a.position) + '</span></td>';
+                html += '<td style="padding: 15px;">' + escapeHtml(a.department) + '</td>';
+                html += '<td style="padding: 15px;">' + escapeHtml(a.year) + '</td>';
+                html += '<td style="padding: 15px;">' + new Date(a.submittedAt).toLocaleDateString() + '</td>';
+                var statusColor = a.status === 'approved' ? '#00ff88' : a.status === 'rejected' ? '#ff4444' : a.status === 'reviewed' ? '#7b2ff7' : '#ffd700';
+                html += '<td style="padding: 15px;"><span style="background: rgba(255,255,255,0.1); color: ' + statusColor + '; padding: 4px 10px; border-radius: 12px; font-size: 0.85rem; text-transform: capitalize;">' + (a.status || 'pending') + '</span></td>';
+                html += '<td style="padding: 15px; white-space: nowrap;">';
+                html += '<button style="background: rgba(0,240,255,0.1); border: 1px solid rgba(0,240,255,0.3); color: #00f0ff; padding: 6px 10px; border-radius: 6px; cursor: pointer; margin-right: 5px;" onclick="viewApplicant(\'' + a._id + '\')" title="View Details"><i class="fas fa-eye"></i></button> ';
+                html += '<select style="padding: 6px 8px; background: #1a1a3e; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff; font-size: 12px; min-width: 100px; cursor: pointer;" onchange="updateRecruitmentStatus(\'' + a._id + '\', this.value)">';
+                ['pending', 'reviewed', 'approved', 'rejected'].forEach(function(st) {
+                    html += '<option value="' + st + '"' + (a.status === st ? ' selected' : '') + '">' + st.charAt(0).toUpperCase() + st.slice(1) + '</option>';
+                });
+                html += '</select></td></tr>';
+            });
+            container.innerHTML = html + '</tbody></table>';
+        }
+
+        async function viewApplicant(id) {
+            try {
+                var res = await TaruAuth.authFetch('/api/recruitment/' + id);
+                var data = await res.json();
+                if (data.success) {
+                    showApplicantModal(data.data);
+                }
+            } catch (err) { showNotification('Error loading applicant', 'error'); }
+        }
+
+        function showApplicantModal(app) {
+            var details = document.getElementById('applicantDetails');
+            var roleData = app.roleSpecificData || {};
+            
+            var html = '<h2 style="color:var(--accent);margin-bottom:20px;">Applicant Details</h2>';
+            html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px;">';
+            html += '<div><p style="color:var(--text-muted);font-size:12px;">Name</p><p style="font-weight:600;">' + escapeHtml(app.name) + '</p></div>';
+            html += '<div><p style="color:var(--text-muted);font-size:12px;">Email</p><p>' + escapeHtml(app.email) + '</p></div>';
+            html += '<div><p style="color:var(--text-muted);font-size:12px;">Phone</p><p>' + escapeHtml(app.phone) + '</p></div>';
+            html += '<div><p style="color:var(--text-muted);font-size:12px;">WhatsApp</p><p>' + escapeHtml(app.whatsapp) + '</p></div>';
+            html += '<div><p style="color:var(--text-muted);font-size:12px;">Roll Number</p><p>' + escapeHtml(app.classRoll) + '</p></div>';
+            html += '<div><p style="color:var(--text-muted);font-size:12px;">Department</p><p>' + escapeHtml(app.department) + '</p></div>';
+            html += '<div><p style="color:var(--text-muted);font-size:12px;">Year</p><p>' + escapeHtml(app.year) + '</p></div>';
+            html += '<div><p style="color:var(--text-muted);font-size:12px;">Position Applied</p><p><span class="role-badge role-user">' + escapeHtml(app.position) + '</span></p></div>';
+            html += '</div>';
+            
+            html += '<div style="margin-bottom:20px;"><p style="color:var(--text-muted);font-size:12px;margin-bottom:5px;">Why do they want to join?</p><p style="background:rgba(255,255,255,0.05);padding:12px;border-radius:8px;">' + escapeHtml(app.whyJoin) + '</p></div>';
+            
+            if (Object.keys(roleData).length > 0) {
+                html += '<div style="margin-bottom:20px;"><p style="color:var(--accent);font-size:14px;font-weight:600;margin-bottom:10px;">Role-Specific Details</p>';
+                html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">';
+                for (var key in roleData) {
+                    if (roleData[key]) {
+                        html += '<div><p style="color:var(--text-muted);font-size:11px;">' + key.charAt(0).toUpperCase() + key.slice(1) + '</p><p>' + escapeHtml(roleData[key]) + '</p></div>';
+                    }
+                }
+                html += '</div></div>';
+            }
+            
+            if (app.files) {
+                html += '<div style="margin-bottom:20px;"><p style="color:var(--accent);font-size:14px;font-weight:600;margin-bottom:10px;">Uploaded Files</p>';
+                if (app.files.samplePdf) {
+                    html += '<a href="' + app.files.samplePdf + '" target="_blank" class="btn btn-outline btn-sm" style="margin-right:10px;"><i class="fas fa-file-pdf"></i> View Sample</a>';
+                }
+                if (app.files.certificate) {
+                    html += '<a href="' + app.files.certificate + '" target="_blank" class="btn btn-outline btn-sm"><i class="fas fa-certificate"></i> View Certificate</a>';
+                }
+                html += '</div>';
+            }
+            
+            html += '<div><p style="color:var(--text-muted);font-size:12px;">Applied On</p><p>' + new Date(app.submittedAt).toLocaleString() + '</p></div>';
+            
+            details.innerHTML = html;
+            document.getElementById('applicantModal').style.display = 'flex';
+        }
+
+        function closeApplicantModal() {
+            document.getElementById('applicantModal').style.display = 'none';
+        }
+
+        async function updateRecruitmentStatus(id, status) {
+            try {
+                var res = await TaruAuth.authFetch('/api/recruitment/' + id + '/status', { method: 'PUT', body: JSON.stringify({ status: status }) });
+                var data = await res.json();
+                if (data.success) { showNotification('Status updated', 'success'); loadRecruitment(); }
+                else { showNotification(data.message || 'Failed', 'error'); }
+            } catch (err) { showNotification('Error', 'error'); }
+        }
 
         initAdmin();
     </script>

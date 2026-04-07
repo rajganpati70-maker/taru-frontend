@@ -306,7 +306,7 @@
             position: relative;
             background: var(--bg-card);
             border-radius: 24px;
-            padding: 48px 40px;
+            padding: 36px 32px;
             backdrop-filter: blur(40px) saturate(180%);
             -webkit-backdrop-filter: blur(40px) saturate(180%);
             border: 1px solid var(--glass-border);
@@ -317,9 +317,15 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.05);
             overflow: hidden;
             transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), padding 0.4s ease;
             animation: cardEntrance 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
             opacity: 0;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .auth-card.signup-mode {
+            padding: 32px 28px;
         }
 
         @keyframes cardEntrance {
@@ -395,9 +401,9 @@
         }
 
         .auth-logo-icon {
-            width: 72px;
-            height: 72px;
-            margin: 0 auto 16px;
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 12px;
             position: relative;
             display: flex;
             align-items: center;
@@ -405,8 +411,8 @@
         }
 
         .auth-logo-icon img {
-            width: 60px;
-            height: 60px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--primary);
@@ -448,9 +454,9 @@
 
         .auth-logo h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 800;
-            letter-spacing: 4px;
+            letter-spacing: 3px;
             background: linear-gradient(135deg, var(--primary), var(--gold), var(--primary));
             background-size: 200% 200%;
             -webkit-background-clip: text;
@@ -460,18 +466,13 @@
             text-transform: uppercase;
         }
 
-        @keyframes textShimmer {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
         .auth-logo .subtitle {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 13px;
+            font-size: 11px;
             color: var(--text-muted);
-            letter-spacing: 6px;
+            letter-spacing: 4px;
             text-transform: uppercase;
-            margin-top: 6px;
+            margin-top: 4px;
         }
 
         /* === TAB SWITCHER === */
@@ -529,10 +530,20 @@
         .forms-container {
             position: relative;
             overflow: hidden;
+            min-height: 120px;
+            transition: min-height 0.3s ease;
+        }
+
+        .forms-container.signup-mode {
+            min-height: 180px;
         }
 
         .auth-form {
             transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
         }
 
         .auth-form.hidden {
@@ -576,31 +587,35 @@
         /* === INPUT GROUPS === */
         .input-group {
             position: relative;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
             animation: inputAppear 0.5s ease forwards;
             opacity: 0;
         }
 
-        .input-group:nth-child(1) { animation-delay: 0.1s; }
-        .input-group:nth-child(2) { animation-delay: 0.2s; }
-        .input-group:nth-child(3) { animation-delay: 0.3s; }
-        .input-group:nth-child(4) { animation-delay: 0.4s; }
-        .input-group:nth-child(5) { animation-delay: 0.5s; }
-        .input-group:nth-child(6) { animation-delay: 0.6s; }
+        .input-group:nth-child(1) { animation-delay: 0.05s; }
+        .input-group:nth-child(2) { animation-delay: 0.1s; }
+        .input-group:nth-child(3) { animation-delay: 0.15s; }
+        .input-group:nth-child(4) { animation-delay: 0.2s; }
+        .input-group:nth-child(5) { animation-delay: 0.25s; }
+        .input-group:nth-child(6) { animation-delay: 0.3s; }
 
         @keyframes inputAppear {
             0% { opacity: 0; transform: translateY(20px); }
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        .input-icon {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 16px;
+        .input-group input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
             transition: all 0.3s ease;
+        }
             z-index: 2;
         }
 
@@ -735,29 +750,27 @@
         /* === SUBMIT BUTTON === */
         .auth-submit {
             width: 100%;
-            padding: 16px;
-            margin-top: 8px;
+            padding: 12px;
+            margin-top: 6px;
             background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
             border: none;
-            border-radius: 14px;
+            border-radius: 10px;
             color: white;
             font-family: 'Rajdhani', sans-serif;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 700;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
             text-transform: uppercase;
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-            box-shadow: 0 4px 20px rgba(0, 180, 216, 0.3);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
         }
 
         .auth-submit:hover {
-            transform: translateY(-2px);
-            box-shadow:
-                0 8px 30px rgba(0, 180, 216, 0.4),
-                0 0 40px rgba(0, 240, 255, 0.2);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 180, 216, 0.4);
         }
 
         .auth-submit:active {
@@ -822,8 +835,8 @@
         .auth-divider {
             display: flex;
             align-items: center;
-            margin: 24px 0;
-            gap: 16px;
+            margin: 16px 0;
+            gap: 12px;
         }
 
         .auth-divider::before, .auth-divider::after {
@@ -835,7 +848,7 @@
 
         .auth-divider span {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 12px;
+            font-size: 11px;
             color: var(--text-muted);
             letter-spacing: 3px;
             text-transform: uppercase;
@@ -844,34 +857,32 @@
         /* === GOOGLE BUTTON === */
         .google-btn {
             width: 100%;
-            padding: 14px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 14px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, rgba(66, 133, 244, 0.15), rgba(52, 168, 83, 0.1));
+            border: 1px solid rgba(66, 133, 244, 0.3);
+            border-radius: 10px;
             color: var(--text-primary);
             font-family: 'Inter', sans-serif;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-            position: relative;
-            overflow: hidden;
+            gap: 10px;
+            transition: all 0.3s ease;
+            margin-top: 6px;
         }
 
         .google-btn:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+            background: linear-gradient(135deg, rgba(66, 133, 244, 0.25), rgba(52, 168, 83, 0.2));
+            border-color: rgba(66, 133, 244, 0.5);
             transform: translateY(-1px);
         }
 
         .google-btn svg {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
         }
 
         /* === NOTIFICATION === */
@@ -940,8 +951,20 @@
         /* === FORGOT PASSWORD LINK === */
         .forgot-password {
             text-align: right;
-            margin-top: -8px;
-            margin-bottom: 16px;
+            margin-top: 8px;
+            margin-bottom: 4px;
+            display: none;
+        }
+
+        .forgot-password a {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-password a:hover {
+            color: var(--primary);
         }
 
         .forgot-password a {
@@ -959,10 +982,11 @@
         /* === TERMS === */
         .auth-terms {
             text-align: center;
-            margin-top: 20px;
-            font-size: 11px;
+            margin-top: 12px;
+            font-size: 10px;
             color: var(--text-muted);
-            line-height: 1.5;
+            line-height: 1.4;
+            display: none;
         }
 
         .auth-terms a {
@@ -1398,10 +1422,6 @@
                             <div class="error-message" id="loginPasswordError">Password is required</div>
                         </div>
 
-                        <div class="forgot-password">
-                            <a href="#">Forgot Password?</a>
-                        </div>
-
                         <button type="submit" class="auth-submit" id="loginBtn">
                             <span class="btn-text">Access Portal</span>
                             <div class="btn-loader"><div class="spinner"></div></div>
@@ -1439,63 +1459,19 @@
                         </div>
 
                         <div class="input-group">
-                            <i class="fas fa-phone input-icon"></i>
-                            <input type="tel" id="signupPhone" placeholder="Phone Number (optional)" autocomplete="tel">
-                            <div class="input-glow"></div>
-                        </div>
-
-                        <div class="input-group">
-                            <i class="fas fa-university input-icon"></i>
-                            <input type="text" id="signupCollege" placeholder="College / University (optional)" autocomplete="organization">
-                            <div class="input-glow"></div>
-                        </div>
-
-                        <div class="input-group">
                             <i class="fas fa-lock input-icon"></i>
-                            <input type="password" id="signupPassword" placeholder="Create Password" required autocomplete="new-password" oninput="checkPasswordStrength(this.value)">
+                            <input type="password" id="signupPassword" placeholder="Create Password" required autocomplete="new-password">
                             <button type="button" class="password-toggle" onclick="togglePassword('signupPassword', this)">
                                 <i class="fas fa-eye"></i>
                             </button>
                             <div class="input-glow"></div>
                             <div class="error-message" id="signupPasswordError">Password must be at least 6 characters</div>
-                            <div class="password-strength">
-                                <div class="strength-bar-container">
-                                    <div class="strength-bar" id="strengthBar"></div>
-                                </div>
-                                <div class="strength-text" id="strengthText"></div>
-                            </div>
-                        </div>
-
-                        <div class="input-group">
-                            <i class="fas fa-lock input-icon"></i>
-                            <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required autocomplete="new-password">
-                            <div class="input-glow"></div>
-                            <div class="error-message" id="signupConfirmError">Passwords do not match</div>
                         </div>
 
                         <button type="submit" class="auth-submit" id="signupBtn">
                             <span class="btn-text">Create Account</span>
                             <div class="btn-loader"><div class="spinner"></div></div>
                         </button>
-
-                        <div class="auth-divider">
-                            <span>Or Continue With</span>
-                        </div>
-
-                        <button type="button" class="google-btn" onclick="handleGoogleLogin()">
-                            <svg viewBox="0 0 24 24">
-                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
-                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                            </svg>
-                            <span>Continue with Google</span>
-                        </button>
-
-                        <div class="auth-terms">
-                            By creating an account, you agree to our
-                            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
-                        </div>
                     </form>
                 </div>
             </div>
@@ -1855,6 +1831,8 @@
             const loginTabBtn = document.getElementById('loginTab');
             const signupTabBtn = document.getElementById('signupTab');
             const indicator = document.getElementById('tabIndicator');
+            const formsContainer = document.querySelector('.forms-container');
+            const authCard = document.getElementById('authCard');
 
             clearErrors();
 
@@ -1866,6 +1844,9 @@
                 loginTabBtn.classList.remove('active');
                 signupTabBtn.classList.add('active');
                 indicator.classList.add('signup');
+                
+                formsContainer.classList.add('signup-mode');
+                authCard.classList.add('signup-mode');
 
                 // Re-trigger input animations
                 signupForm.querySelectorAll('.input-group').forEach((g, i) => {
@@ -1882,6 +1863,9 @@
                 signupTabBtn.classList.remove('active');
                 loginTabBtn.classList.add('active');
                 indicator.classList.remove('signup');
+                
+                formsContainer.classList.remove('signup-mode');
+                authCard.classList.remove('signup-mode');
 
                 loginForm.querySelectorAll('.input-group').forEach((g, i) => {
                     g.style.animation = 'none';
@@ -2065,10 +2049,11 @@
                     showNotification('Welcome back, ' + data.user.name + '!', 'success');
 
                     setTimeout(() => {
+                        // Role-based redirect
                         if (data.user.role === 'admin') {
                             window.location.href = 'admin.html';
                         } else {
-                            window.location.href = 'dashboard.html';
+                            window.location.href = 'TARUGUARDIANS FIRST PAGE.html';
                         }
                     }, 1500);
                 } else {
@@ -2076,7 +2061,8 @@
                     showError('loginEmail', 'loginEmailError', data.message || 'Invalid credentials');
                 }
             } catch (error) {
-                showNotification('Connection error. Please try again.', 'error');
+                console.error('Login error:', error);
+                showNotification('Cannot connect to server. Make sure backend is running on port 5000.', 'error');
             } finally {
                 btn.classList.remove('loading');
             }
@@ -2136,7 +2122,12 @@
                     showNotification('Account created! Welcome, ' + data.user.name + '!', 'success');
 
                     setTimeout(() => {
-                        window.location.href = 'dashboard.html';
+                        // Role-based redirect
+                        if (data.user.role === 'admin') {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'TARUGUARDIANS FIRST PAGE.html';
+                        }
                     }, 1500);
                 } else {
                     showNotification(data.message || 'Registration failed', 'error');
@@ -2145,7 +2136,8 @@
                     }
                 }
             } catch (error) {
-                showNotification('Connection error. Please try again.', 'error');
+                console.error('Signup error:', error);
+                showNotification('Cannot connect to server. Make sure backend is running on port 5000.', 'error');
             } finally {
                 btn.classList.remove('loading');
             }
@@ -2158,18 +2150,24 @@
         (async function loadGoogleClientId() {
             try {
                 const res = await fetch(API_BASE + '/config');
+                if (!res.ok) {
+                    throw new Error('Server returned ' + res.status);
+                }
                 const data = await res.json();
                 if (data.success && data.googleClientId) {
                     GOOGLE_CLIENT_ID = data.googleClientId;
+                } else {
+                    throw new Error('Invalid config response');
                 }
             } catch (e) {
                 console.error('Failed to load config:', e);
+                showNotification('Backend not connected. Make sure server is running on port 5000.', 'error');
             }
         })();
 
         function handleGoogleLogin() {
             if (!GOOGLE_CLIENT_ID) {
-                showNotification('Google Sign-In is not configured. Please try again later.', 'error');
+                showNotification('Backend not connected. Make sure server is running on port 5000.', 'error');
                 return;
             }
 
@@ -2220,7 +2218,7 @@
                         if (data.user.role === 'admin') {
                             window.location.href = 'admin.html';
                         } else {
-                            window.location.href = 'dashboard.html';
+                            window.location.href = 'TARUGUARDIANS FIRST PAGE.html';
                         }
                     }, 1500);
                 } else {
@@ -2259,7 +2257,7 @@
                         if (data.user.role === 'admin') {
                             window.location.href = 'admin.html';
                         } else {
-                            window.location.href = 'dashboard.html';
+                            window.location.href = 'TARUGUARDIANS FIRST PAGE.html';
                         }
                     }, 1500);
                 } else {
@@ -2319,12 +2317,7 @@
 
         // === Auto redirect if already logged in ===
         if (typeof TaruAuth !== 'undefined' && TaruAuth.isLoggedIn()) {
-            const user = TaruAuth.getUser();
-            if (user && user.role === 'admin') {
-                window.location.href = 'admin.html';
-            } else {
-                window.location.href = 'dashboard.html';
-            }
+            window.location.href = window.innerWidth <= 768 ? 'responsive part mobile.html' : 'TARUGUARDIANS FIRST PAGE.html';
         }
 
         // === Check URL params for tab ===
