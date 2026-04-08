@@ -369,65 +369,6 @@
             justify-content: center;
             flex-wrap: wrap;
         }
-        /* NEW: Static Circular Gallery on Homepage - MOVED TO HERO SECTION */
-        .hero-circular-container {
-            position: absolute;
-            bottom: 50px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 0 1rem;
-            z-index: 5;
-        }
-        .static-circular-gallery {
-            position: relative;
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            overflow: hidden;
-            box-shadow: 0 0 40px var(--premium-glow);
-            border: 3px solid var(--premium-gold);
-        }
-        .static-circular-gallery img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 1s ease;
-            border-radius: 50%;
-        }
-        .static-circular-gallery img.active {
-            opacity: 1;
-        }
-        .gallery-controls {
-            position: absolute;
-            bottom: -40px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 1rem;
-            z-index: 10;
-        }
-        .gallery-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--premium-gold);
-            opacity: 0.5;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .gallery-dot.active {
-            opacity: 1;
-            transform: scale(1.2);
-            box-shadow: 0 0 10px var(--premium-glow);
-        }
         /* Optimized Layout */
         .content-section {
             width: 100%;
@@ -1001,14 +942,6 @@
             .circular-element {
                 display: none;
             }
-            /* Mobile responsive circular gallery */
-            .static-circular-gallery {
-                width: 200px;
-                height: 200px;
-            }
-            .hero-circular-container {
-                bottom: 30px;
-            }
             /* NEW: Improved mobile display for TARUGUARDIANS */
             .holographic-title {
                 font-size: clamp(2rem, 9vw, 3rem);
@@ -1070,20 +1003,7 @@
             }
             .mobile-menu a {
                 font-size: clamp(14px, 3.5vw, 16px);
-                padding: 10px 15px;
-            }
-        }
-        /* Tablet Styles */
-        @media (min-width: 601px) and (max-width: 1024px) {
-            .responsive-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .alumni-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .static-circular-gallery {
-                width: 280px;
-                height: 280px;
+            padding: 10px 15px;
             }
         }
     </style>
@@ -1151,6 +1071,7 @@
     <div class="binary-rain" id="binaryRain"></div>
     <div class="tech-orb" style="top: 20%; left: 20%;"></div>
     <div class="tech-orb" style="top: 70%; left: 70%;"></div>
+    
     <div class="holographic-logo">
         <h1 class="holographic-title">TARUGUARDIANS</h1>
         <p class="holographic-subtitle">Where Code Meets Creativity</p>
@@ -1163,23 +1084,6 @@
             <h3 style="color: var(--premium-gold); font-size: 1.5rem; font-weight: 700; margin-bottom: 10px;">Be a part of TaruGuardians</h3>
             <p style="color: var(--premium-white); font-size: 0.9rem; margin-bottom: 15px; opacity: 0.8;">Join TaruGuardians to learn, grow, and lead.</p>
             <button onclick="window.location.href='recruitment.html'" style="background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-light)); border: none; color: #000; font-size: 1rem; font-weight: 700; padding: 14px 35px; border-radius: 30px; cursor: pointer; box-shadow: 0 4px 20px var(--premium-shadow);">Apply Now →</button>
-        </div>
-    </div>
-    <!-- NEW: Static Circular Gallery on Homepage - MOVED TO HERO SECTION -->
-    <div class="hero-circular-container">
-        <div class="static-circular-gallery" id="staticCircularGallery">
-            <img src="Event%201.png" alt="TaruGuardians Event" >
-            <img src="Event%203.png" alt="TaruGuardians Event" >
-            <img src="Event%204.png" alt="TaruGuardians Event" >
-            <img src="Event%205.png" alt="TaruGuardians Event" >
-            <img src="Event%206.png" alt="TaruGuardians Event" >
-            <img src="Event%207.png" alt="TaruGuardians Event" >
-            <img src="Event%208.png" alt="TaruGuardians Event" >
-            <img src="Event%209.png" alt="TaruGuardians Event" >
-            <img src="Event%2010.png" alt="TaruGuardians Event" >
-        </div>
-        <div class="gallery-controls" id="staticGalleryControls">
-            <!-- Dots will be generated by JavaScript -->
         </div>
     </div>
 </section>
@@ -2217,6 +2121,29 @@ document.getElementById('recruitmentModal').addEventListener('click', function(e
     if (e.target === this) closeRecruitmentModal();
 });
 </script>
-<script src="frontend-auth.js"></script>
+<script>
+    
+    function updateBottomNav() {
+        let current = '';
+        sections.forEach(sectionId => {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = sectionId;
+                }
+            }
+        });
+        bottomNavItems.forEach(item => {
+            item.classList.remove('active');
+            if (item.getAttribute('href') === '#' + current) {
+                item.classList.add('active');
+            }
+        });
+    }
+    
+    window.addEventListener('scroll', updateBottomNav);
+    updateBottomNav();
+</script>
 </body>
 </html>
