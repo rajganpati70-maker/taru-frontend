@@ -8,7 +8,37 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
     <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script>
+        // Firebase Configuration for TaruGuardians
+        const firebaseConfig = {
+            apiKey: "AIzaSyAWdW4_LQLjXBEcjmkckO51BW7AnZAmYcY",
+            authDomain: "taruguardians-489fd.firebaseapp.com",
+            projectId: "taruguardians-489fd",
+            storageBucket: "taruguardians-489fd.firebasestorage.app",
+            messagingSenderId: "1093933233137",
+            appId: "1:1093933233137:web:61c81f04c1e41407edca50",
+            measurementId: "G-38NYZ0WHVN"
+        };
+
+        // Initialize Firebase
+        try {
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+            window.googleProvider = new firebase.auth.GoogleAuthProvider();
+            console.log('Firebase initialized successfully');
+        } catch (error) {
+            console.error('Firebase initialization error:', error);
+            // Force hide loading screen on error
+            setTimeout(() => {
+                const loading = document.getElementById('loadingScreen');
+                if (loading) loading.style.display = 'none';
+            }, 1000);
+        }
+    </script>
     <style>
         /* ============================================================
            LEGENDARY AUTH SCREEN - ULTRA PREMIUM PRO MAX
@@ -1237,6 +1267,7 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
+            display: none !important;
         }
 
         .loading-orb {
@@ -1386,8 +1417,8 @@
     </style>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div class="auth-loading-screen" id="loadingScreen">
+    <!-- Loading Screen - with force hide fallback -->
+    <div class="auth-loading-screen" id="loadingScreen" style="z-index: 999999;">
         <div class="loading-orb">
             <div class="loading-orb-ring"></div>
             <div class="loading-orb-ring"></div>
@@ -1581,14 +1612,103 @@
            ============================================================ */
 
         // === API Configuration ===
-        const API_BASE = window.location.origin + '/api';
+        const API_BASE = 'https://backend-wyab.onrender.com/api';
 
         // === Loading Screen ===
+        // Force hide after 3 seconds no matter what
+        setTimeout(() => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (loadingScreen) {
+                loadingScreen.classList.add('hide');
+                loadingScreen.style.display = 'none';
+            }
+        }, 3000);
+
         window.addEventListener('load', () => {
             setTimeout(() => {
-                document.getElementById('loadingScreen').classList.add('hide');
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hide');
+                    loadingScreen.style.display = 'none';
+                }
             }, 1500);
+
+            // Check for Firebase redirect result
+            if (typeof firebase !== 'undefined' && typeof firebase.auth !== 'undefined') {
+                console.log('Checking for Firebase redirect result...');
+                firebase.auth().getRedirectResult()
+                    .then((result) => {
+                        console.log('Redirect result:', result);
+                        if (result && result.user) {
+                            console.log('User from redirect:', result.user);
+                            handleFirebaseRedirectSuccess(result);
+                        } else {
+                            console.log('No user in redirect result');
+                            googleLoginInProgress = false;
+                        }
+                    })
+                    .catch((error) => {
+                        console.error('Redirect result error:', error);
+                        showNotification('Authentication error: ' + error.message, 'error');
+                        if (error.code !== 'auth/cancelled-popup-request') {
+                            googleLoginInProgress = false;
+                        }
+                    });
+            }
         });
+
+        // Handle successful Firebase redirect
+        function handleFirebaseRedirectSuccess(result) {
+            console.log('handleFirebaseRedirectSuccess called');
+            const user = result.user;
+            
+            if (!user || !user.uid) {
+                console.error('No user data in redirect result');
+                showNotification('Authentication failed. No user data received.', 'error');
+                googleLoginInProgress = false;
+                return;
+            }
+            
+            console.log('Firebase user:', user.uid, user.email);
+            
+            fetch(API_BASE + '/auth/firebase-register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    uid: user.uid,
+                    email: user.email,
+                    name: user.displayName,
+                    profilePicture: user.photoURL
+                })
+            })
+            .then((res) => {
+                console.log('Backend response status:', res.status);
+                return res.json();
+            })
+            .then((data) => {
+                console.log('Backend response data:', data);
+                googleLoginInProgress = false;
+                if (data.success) {
+                    TaruAuth.saveAuth(data.token, data.refreshToken, data.user);
+                    createSuccessBurst();
+                    showNotification('Welcome, ' + data.user.name + '!', 'success');
+                    setTimeout(() => {
+                        if (data.user.role === 'admin') {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'TARUGUARDIANS FIRST PAGE.html';
+                        }
+                    }, 1500);
+                } else {
+                    showNotification(data.message || 'Google Sign-In failed', 'error');
+                }
+            })
+            .catch((error) => {
+                googleLoginInProgress = false;
+                console.error('Firebase register error:', error);
+                showNotification('Authentication failed. Please try again.', 'error');
+            });
+        }
 
         // === Three.js 3D Background ===
         (function initThreeScene() {
@@ -2245,128 +2365,119 @@
             }
         }
 
-        // === Google Login ===
-        let GOOGLE_CLIENT_ID = '';
+        let googleLoginInProgress = false;
 
-        // Load Google Client ID from backend to ensure frontend and backend stay in sync
-        (async function loadGoogleClientId() {
-            try {
-                const res = await fetch(API_BASE + '/config');
-                if (!res.ok) {
-                    throw new Error('Server returned ' + res.status);
-                }
-                const data = await res.json();
-                if (data.success && data.googleClientId) {
-                    GOOGLE_CLIENT_ID = data.googleClientId;
-                } else {
-                    throw new Error('Invalid config response');
-                }
-            } catch (e) {
-                console.error('Failed to load config:', e);
-                showNotification('Backend not connected. Make sure server is running on port 5000.', 'error');
-            }
-        })();
-
-        function handleGoogleLogin() {
-            if (!GOOGLE_CLIENT_ID) {
-                showNotification('Backend not connected. Make sure server is running on port 5000.', 'error');
+        // === Firebase Google Login ===
+        async function handleGoogleLogin() {
+            console.log('handleGoogleLogin started');
+            
+            if (googleLoginInProgress) {
+                showNotification('Login in progress. Please wait...', 'error');
                 return;
             }
 
-            if (typeof google === 'undefined' || !google.accounts) {
-                showNotification('Google Sign-In is loading. Please try again.', 'error');
+            if (typeof firebase === 'undefined' || typeof firebase.auth === 'undefined') {
+                showNotification('Firebase is loading. Please wait a moment and try again.', 'error');
+                console.error('Firebase not loaded');
                 return;
             }
 
-            google.accounts.id.initialize({
-                client_id: GOOGLE_CLIENT_ID,
-                callback: handleGoogleCredentialResponse,
-                auto_select: false
-            });
-
-            google.accounts.id.prompt((notification) => {
-                if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-                    // Fallback: use popup sign-in via OAuth2 code flow
-                    const client = google.accounts.oauth2.initTokenClient({
-                        client_id: GOOGLE_CLIENT_ID,
-                        scope: 'email profile openid',
-                        callback: handleGoogleTokenResponse
-                    });
-                    client.requestAccessToken();
-                }
-            });
-        }
-
-        async function handleGoogleCredentialResponse(response) {
-            if (!response.credential) {
-                showNotification('Google Sign-In failed. Please try again.', 'error');
-                return;
-            }
+            googleLoginInProgress = true;
+            showNotification('Connecting to Google...', 'success');
 
             try {
-                const res = await fetch(API_BASE + '/auth/google', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ credential: response.credential })
-                });
-
-                const data = await res.json();
-
-                if (data.success) {
-                    TaruAuth.saveAuth(data.token, data.refreshToken, data.user);
-                    createSuccessBurst();
-                    showNotification('Welcome, ' + data.user.name + '!', 'success');
-                    setTimeout(() => {
-                        if (data.user.role === 'admin') {
-                            window.location.href = 'admin.html';
-                        } else {
-                            window.location.href = 'TARUGUARDIANS FIRST PAGE.html';
-                        }
-                    }, 1500);
-                } else {
-                    showNotification(data.message || 'Google Sign-In failed', 'error');
+                // Check for pending redirect result
+                console.log('Checking for pending redirect result...');
+                try {
+                    const result = await firebase.auth().getRedirectResult();
+                    console.log('getRedirectResult:', result);
+                    
+                    if (result && result.user) {
+                        console.log('Processing user from redirect...');
+                        await processFirebaseUser(result.user);
+                        return;
+                    }
+                } catch (redirectError) {
+                    console.log('Redirect result check failed:', redirectError.code);
                 }
+                
+                // Use redirect instead of popup
+                console.log('Starting redirect login...');
+                await firebase.auth().signInWithRedirect(window.googleProvider);
             } catch (error) {
-                showNotification('Connection error. Please try again.', 'error');
+                console.error('Firebase Error:', error);
+                googleLoginInProgress = false;
+                
+                if (error.code === 'auth/cancelled-popup-request') {
+                    showNotification('Please try again.', 'error');
+                } else if (error.code === 'auth/popup-blocked') {
+                    showNotification('Popup blocked. Try again.', 'error');
+                } else if (error.code === 'auth/popup-closed-by-user') {
+                    showNotification('Login cancelled. Try again.', 'error');
+                } else if (error.code === 'auth/operation-not-allowed') {
+                    showNotification('Google Sign-In not enabled.', 'error');
+                } else {
+                    showNotification(error.message || 'Google Sign-In failed', 'error');
+                }
             }
         }
-
-        async function handleGoogleTokenResponse(tokenResponse) {
-            if (!tokenResponse.access_token) {
-                showNotification('Google Sign-In failed. Please try again.', 'error');
-                return;
-            }
-
-            try {
-                // Send the access token to our backend — the backend handles
-                // audience verification and user info retrieval server-side
-                const res = await fetch(API_BASE + '/auth/google', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        credential: tokenResponse.access_token,
-                        tokenType: 'access_token'
-                    })
-                });
-
-                const data = await res.json();
-
-                if (data.success) {
-                    TaruAuth.saveAuth(data.token, data.refreshToken, data.user);
-                    createSuccessBurst();
-                    showNotification('Welcome, ' + data.user.name + '!', 'success');
-                    setTimeout(() => {
-                        if (data.user.role === 'admin') {
-                            window.location.href = 'admin.html';
-                        } else {
-                            window.location.href = 'TARUGUARDIANS FIRST PAGE.html';
-                        }
-                    }, 1500);
-                } else {
-                    showNotification(data.message || 'Google Sign-In failed', 'error');
+                    throw popupError;
                 }
             } catch (error) {
-                showNotification('Connection error. Please try again.', 'error');
+                console.error('Firebase Google Error:', error.code, error.message);
+                googleLoginInProgress = false;
+                
+                // Detailed error messages
+                if (error.code === 'auth/cancelled-popup-request') {
+                    showNotification('Login cancelled. Please try again.', 'error');
+                } else if (error.code === 'auth/popup-blocked') {
+                    showNotification('Popup blocked by browser. Please allow popups or try a different browser.', 'error');
+                } else if (error.code === 'auth/popup-closed-by-user') {
+                    showNotification('You closed the popup before completing login.', 'error');
+                } else if (error.code === 'auth/operation-not-allowed') {
+                    showNotification('Google Sign-In is not enabled. Ask admin to enable it in Firebase Console.', 'error');
+                } else if (error.code === 'auth/unauthorized-domain') {
+                    showNotification('This domain is not authorized. Add it to Firebase Console > Authentication > Authorized domains.', 'error');
+                } else if (error.code === 'auth/developer-error') {
+                    showNotification('Firebase configuration error. Contact administrator.', 'error');
+                } else if (error.code === 'auth/network-request-failed') {
+                    showNotification('Network error. Check your internet connection and try again.', 'error');
+                } else if (error.code === 'auth/too-many-requests') {
+                    showNotification('Too many attempts. Please wait a moment and try again.', 'error');
+                } else {
+                    showNotification(error.message || 'Google Sign-In failed. Please try again.', 'error');
+                }
+            }
+            // Note: don't reset flag here - popup success returns above, redirect causes navigation
+        }
+
+        async function processFirebaseUser(user) {
+            const response = await fetch(API_BASE + '/auth/firebase-register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    uid: user.uid,
+                    email: user.email,
+                    name: user.displayName,
+                    profilePicture: user.photoURL
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                TaruAuth.saveAuth(data.token, data.refreshToken, data.user);
+                createSuccessBurst();
+                showNotification('Welcome, ' + data.user.name + '!', 'success');
+                setTimeout(() => {
+                    if (data.user.role === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'TARUGUARDIANS FIRST PAGE.html';
+                    }
+                }, 1500);
+            } else {
+                showNotification(data.message || 'Google Sign-In failed', 'error');
             }
         }
 

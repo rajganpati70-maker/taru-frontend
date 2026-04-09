@@ -73,9 +73,13 @@ const userSchema = new mongoose.Schema({
         type: String,
         sparse: true
     },
+    firebaseUid: {
+        type: String,
+        sparse: true
+    },
     authProvider: {
         type: String,
-        enum: ['local', 'google'],
+        enum: ['local', 'google', 'firebase'],
         default: 'local'
     },
     certificates: [certificateSchema],

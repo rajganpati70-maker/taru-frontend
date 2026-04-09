@@ -4,7 +4,7 @@
    ============================================================ */
 
 const TaruAuth = (function () {
-    const API_BASE = window.location.origin + '/api';
+    const API_BASE = 'https://backend-wyab.onrender.com/api';
     const TOKEN_KEY = 'taru_token';
     const REFRESH_KEY = 'taru_refresh_token';
     const USER_KEY = 'taru_user';

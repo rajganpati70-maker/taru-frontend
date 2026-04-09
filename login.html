@@ -17,6 +17,31 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="frontend-auth.js"></script>
+    <script>
+        // Firebase Configuration for TaruGuardians
+        const firebaseConfig = {
+            apiKey: "AIzaSyAWdW4_LQLjXBEcjmkckO51BW7AnZAmYcY",
+            authDomain: "taruguardians-489fd.firebaseapp.com",
+            projectId: "taruguardians-489fd",
+            storageBucket: "taruguardians-489fd.firebasestorage.app",
+            messagingSenderId: "1093933233137",
+            appId: "1:1093933233137:web:61c81f04c1e41407edca50",
+            measurementId: "G-38NYZ0WHVN"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        window.googleProvider = new firebase.auth.GoogleAuthProvider();
+        
+        // API Base URL
+        const API_BASE = 'https://backend-wyab.onrender.com/api';
+    </script>
     <style>
         body {
             margin: 0;
@@ -7426,13 +7451,51 @@
     // Auth system for frontend
     class AuthSystem {
         constructor() {
-            this.backendUrl = 'http://localhost:5000'; // Change to your backend URL
+            this.backendUrl = 'https://backend-wyab.onrender.com';
             this.init();
         }
 
         init() {
             this.checkAuthStatus();
             this.setupEventListeners();
+            this.handleRedirectResult();
+        }
+
+        async handleRedirectResult() {
+            try {
+                const result = await firebase.auth().getRedirectResult();
+                if (result && result.user) {
+                    const user = result.user;
+                    showNotification('Signing in...', 'info');
+                    
+                    const response = await fetch(API_BASE + '/auth/firebase-register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            uid: user.uid,
+                            email: user.email,
+                            name: user.displayName,
+                            profilePicture: user.photoURL
+                        })
+                    });
+                    const data = await response.json();
+                    if (data.success) {
+                        TaruAuth.saveAuth(data.token, data.refreshToken, data.user);
+                        showNotification('Welcome, ' + data.user.name + '!', 'success');
+                        setTimeout(() => {
+                            if (data.user.role === 'admin') {
+                                window.location.href = 'admin.html';
+                            } else {
+                                window.location.href = 'index.html';
+                            }
+                        }, 1500);
+                    } else {
+                        showNotification(data.message || 'Google Sign-In failed', 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Redirect result error:', error);
+            }
         }
 
         async checkAuthStatus() {
@@ -7925,21 +7988,93 @@
             simulateSignup(name, email, password);
         }
 
-        function handleSocialLogin(e) {
+        let googleLoginInProgress = false;
+
+        async function handleSocialLogin(e) {
             const provider = e.target.classList.contains('google-btn') ? 'google' : 'microsoft';
 
-            // In a real app, this would redirect to OAuth flow
-            showNotification(`Redirecting to ${provider} login...`, 'info');
+            if (provider === 'google') {
+                if (googleLoginInProgress) {
+                    showNotification('Login in progress. Please wait...', 'info');
+                    return;
+                }
+                if (typeof firebase === 'undefined' || typeof firebase.auth === 'undefined') {
+                    showNotification('Firebase is loading. Please try again.', 'error');
+                    return;
+                }
 
-            // Simulate successful social login
-            setTimeout(() => {
-                const user = {
-                    name: 'Social User',
-                    email: `user@${provider}.com`,
-                    avatar: provider.charAt(0).toUpperCase()
-                };
-                handleSuccessfulLogin(user);
-            }, 1500);
+                googleLoginInProgress = true;
+
+                try {
+                    // First check for redirect result
+                    const result = await firebase.auth().getRedirectResult();
+                    
+                    if (result && result.user) {
+                        await processFirebaseUser(result.user);
+                    } else {
+                        // Use redirect instead of popup
+                        await firebase.auth().signInWithRedirect(window.googleProvider);
+                    }
+                } catch (error) {
+                    console.error('Firebase Error:', error);
+                    googleLoginInProgress = false;
+                    
+                    if (error.code === 'auth/cancelled-popup-request') {
+                        showNotification('Please try again.', 'error');
+                    } else if (error.code === 'auth/popup-blocked') {
+                        showNotification('Popup blocked. Try again.', 'error');
+                    } else if (error.code === 'auth/popup-closed-by-user') {
+                        showNotification('Login cancelled. Try again.', 'error');
+                    } else if (error.code === 'auth/operation-not-allowed') {
+                        showNotification('Google Sign-In not enabled.', 'error');
+                    } else {
+                        showNotification(error.message || 'Google Sign-In failed', 'error');
+                    }
+                }
+            } else if (provider === 'microsoft') {
+                showNotification(`Redirecting to ${provider} login...`, 'info');
+                setTimeout(() => {
+                    const user = {
+                        name: 'Social User',
+                        email: `user@${provider}.com`,
+                        avatar: provider.charAt(0).toUpperCase()
+                    };
+                    handleSuccessfulLogin(user);
+                }, 1500);
+            }
+        }
+
+        async function processFirebaseUser(user) {
+            const API_BASE = 'https://backend-wyab.onrender.com/api';
+            
+            const response = await fetch(API_BASE + '/auth/firebase-register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    uid: user.uid,
+                    email: user.email,
+                    name: user.displayName,
+                    profilePicture: user.photoURL
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                if (typeof TaruAuth !== 'undefined') {
+                    TaruAuth.saveAuth(data.token, data.refreshToken, data.user);
+                }
+                showNotification('Welcome, ' + data.user.name + '!', 'success');
+                setTimeout(() => {
+                    if (data.user.role === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'dashboard.html';
+                    }
+                }, 1500);
+            } else {
+                showNotification(data.message || 'Google Sign-In failed', 'error');
+            }
         }
 
         function simulateLogin(email, password) {

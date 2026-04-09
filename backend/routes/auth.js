@@ -252,6 +252,70 @@ router.post('/google', async (req, res) => {
     }
 });
 
+// POST /api/auth/firebase-register
+// Handle Firebase Authentication users (Google Sign-In via Firebase SDK)
+router.post('/firebase-register', async (req, res) => {
+    try {
+        const { uid, email, name, profilePicture } = req.body;
+
+        if (!uid || !email) {
+            return res.status(400).json({
+                success: false,
+                message: 'Firebase UID and email are required'
+            });
+        }
+
+        let user = await User.findOne({
+            $or: [
+                { firebaseUid: uid },
+                { email: email.toLowerCase() }
+            ]
+        });
+
+        if (user) {
+            if (!user.firebaseUid) {
+                user.firebaseUid = uid;
+                user.authProvider = 'firebase';
+            }
+            if (profilePicture && !user.profilePicture) {
+                user.profilePicture = profilePicture;
+            }
+            if (name && !user.name) {
+                user.name = name;
+            }
+        } else {
+            user = new User({
+                name: name || 'User',
+                email: email.toLowerCase(),
+                firebaseUid: uid,
+                profilePicture: profilePicture || '',
+                authProvider: 'firebase',
+                isActive: true
+            });
+        }
+
+        const { accessToken, refreshToken } = generateTokens(user._id, user.email, user.role);
+        user.refreshToken = refreshToken;
+        user.lastLogin = new Date();
+        await user.save();
+
+        res.json({
+            success: true,
+            message: 'Firebase login successful',
+            token: accessToken,
+            refreshToken,
+            user: user.toPublicJSON()
+        });
+
+    } catch (error) {
+        console.error('Firebase auth error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Server error during Firebase authentication'
+        });
+    }
+});
+
 // POST /api/auth/refresh
 router.post('/refresh', async (req, res) => {
     try {
